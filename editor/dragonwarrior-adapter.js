@@ -3,6 +3,7 @@
 const catalogKey='dw-dragonwarrior-assets-v2',mapKey='dw-dragonwarrior-maps-v1';
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
 const write=(key,value)=>{localStorage.setItem(key,JSON.stringify(value));return value};
+function notifyAssets(){if(typeof CustomEvent==='function'&&window.dispatchEvent)notifyAssets()}
 function normalizeMap(file,obj){
  const width=Number(obj.width||obj.map?.width)||0,height=Number(obj.height||obj.map?.height)||0;
  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width*height>1000000)throw Error('Map width and height must be positive integers (maximum 1,000,000 tiles).');
