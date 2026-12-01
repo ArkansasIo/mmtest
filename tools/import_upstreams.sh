@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "\${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$ROOT/upstream"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -50,8 +50,8 @@ game_sha="$(git -C "$game_target" rev-parse HEAD)"
   echo "| [$game_repo](https://github.com/$game_repo) | Git submodule pointer at upstream/DragonWarriorJS | $game_sha | No root LICENSE found; source is not copied into this repository pending license confirmation. |"
 } > "$manifest"
 
-for repo in "\${licensed_repos[@]}"; do
-  name="\${repo##*/}"
+for repo in "${licensed_repos[@]}"; do
+  name="${repo##*/}"
   url="https://github.com/$repo.git"
   checkout="$TMP/$name"
   target="$DEST/$name"
