@@ -1,0 +1,3603 @@
+{
+  "schemaVersion": 2,
+  "title": "Dragon Warrior Fantasy RPG Database",
+  "attribution": {
+    "ruleset": "Dungeons & Dragons 5e System Reference Document 5.1",
+    "license": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "SRD 5.1 mechanics and game concepts are used under CC BY 4.0. Original Dragon Warrior Studio setting, descriptions, creatures and assets are separate original content."
+  },
+  "ruleset": {
+    "id": "dnd5e-srd-5.1-compatible",
+    "levelCap": 20,
+    "abilities": [
+      "str",
+      "dex",
+      "con",
+      "int",
+      "wis",
+      "cha"
+    ],
+    "proficiencyBonus": [
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6
+    ],
+    "xpThresholds": [
+      0,
+      300,
+      900,
+      2700,
+      6500,
+      14000,
+      23000,
+      34000,
+      48000,
+      64000,
+      85000,
+      100000,
+      120000,
+      140000,
+      165000,
+      195000,
+      225000,
+      265000,
+      305000,
+      355000
+    ],
+    "skills": [
+      {
+        "id": "acrobatics",
+        "ability": "dex"
+      },
+      {
+        "id": "animal-handling",
+        "ability": "wis"
+      },
+      {
+        "id": "arcana",
+        "ability": "int"
+      },
+      {
+        "id": "athletics",
+        "ability": "str"
+      },
+      {
+        "id": "deception",
+        "ability": "cha"
+      },
+      {
+        "id": "history",
+        "ability": "int"
+      },
+      {
+        "id": "insight",
+        "ability": "wis"
+      },
+      {
+        "id": "intimidation",
+        "ability": "cha"
+      },
+      {
+        "id": "investigation",
+        "ability": "int"
+      },
+      {
+        "id": "medicine",
+        "ability": "wis"
+      },
+      {
+        "id": "nature",
+        "ability": "int"
+      },
+      {
+        "id": "perception",
+        "ability": "wis"
+      },
+      {
+        "id": "performance",
+        "ability": "cha"
+      },
+      {
+        "id": "persuasion",
+        "ability": "cha"
+      },
+      {
+        "id": "religion",
+        "ability": "int"
+      },
+      {
+        "id": "sleight-of-hand",
+        "ability": "dex"
+      },
+      {
+        "id": "stealth",
+        "ability": "dex"
+      },
+      {
+        "id": "survival",
+        "ability": "wis"
+      }
+    ],
+    "damageTypes": [
+      "acid",
+      "bludgeoning",
+      "cold",
+      "fire",
+      "force",
+      "lightning",
+      "necrotic",
+      "piercing",
+      "poison",
+      "psychic",
+      "radiant",
+      "slashing",
+      "thunder"
+    ],
+    "conditions": [
+      "blinded",
+      "charmed",
+      "deafened",
+      "frightened",
+      "grappled",
+      "incapacitated",
+      "invisible",
+      "paralyzed",
+      "petrified",
+      "poisoned",
+      "prone",
+      "restrained",
+      "stunned",
+      "unconscious",
+      "exhaustion"
+    ],
+    "sizes": [
+      "tiny",
+      "small",
+      "medium",
+      "large",
+      "huge",
+      "gargantuan"
+    ],
+    "alignments": [
+      "lawful-good",
+      "neutral-good",
+      "chaotic-good",
+      "lawful-neutral",
+      "true-neutral",
+      "chaotic-neutral",
+      "lawful-evil",
+      "neutral-evil",
+      "chaotic-evil"
+    ]
+  },
+  "classes": [
+    {
+      "id": "barbarian",
+      "name": "Barbarian",
+      "hitDie": "d12",
+      "savingThrowProficiencies": [
+        "str",
+        "con"
+      ],
+      "primaryAbilities": [
+        "str",
+        "con"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "bard",
+      "name": "Bard",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "dex",
+        "cha"
+      ],
+      "primaryAbilities": [
+        "dex",
+        "cha"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "cleric",
+      "name": "Cleric",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "wis",
+        "cha"
+      ],
+      "primaryAbilities": [
+        "wis",
+        "cha"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "int",
+        "wis"
+      ],
+      "primaryAbilities": [
+        "int",
+        "wis"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "fighter",
+      "name": "Fighter",
+      "hitDie": "d10",
+      "savingThrowProficiencies": [
+        "str",
+        "con"
+      ],
+      "primaryAbilities": [
+        "str",
+        "con"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "monk",
+      "name": "Monk",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "str",
+        "dex"
+      ],
+      "primaryAbilities": [
+        "str",
+        "dex"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "paladin",
+      "name": "Paladin",
+      "hitDie": "d10",
+      "savingThrowProficiencies": [
+        "wis",
+        "cha"
+      ],
+      "primaryAbilities": [
+        "wis",
+        "cha"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "hitDie": "d10",
+      "savingThrowProficiencies": [
+        "str",
+        "dex"
+      ],
+      "primaryAbilities": [
+        "str",
+        "dex"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "dex",
+        "int"
+      ],
+      "primaryAbilities": [
+        "dex",
+        "int"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "sorcerer",
+      "name": "Sorcerer",
+      "hitDie": "d6",
+      "savingThrowProficiencies": [
+        "con",
+        "cha"
+      ],
+      "primaryAbilities": [
+        "con",
+        "cha"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "warlock",
+      "name": "Warlock",
+      "hitDie": "d8",
+      "savingThrowProficiencies": [
+        "wis",
+        "cha"
+      ],
+      "primaryAbilities": [
+        "wis",
+        "cha"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "hitDie": "d6",
+      "savingThrowProficiencies": [
+        "int",
+        "wis"
+      ],
+      "primaryAbilities": [
+        "int",
+        "wis"
+      ],
+      "features": [
+        "Spellcasting",
+        "Subclass Feature",
+        "Ability Score Improvement",
+        "Core Class Feature",
+        "Advanced Class Feature"
+      ]
+    }
+  ],
+  "species": [
+    {
+      "id": "dragonborn",
+      "name": "Dragonborn",
+      "size": "medium",
+      "speed": 30,
+      "traits": [],
+      "languages": [
+        "common",
+        "one-extra"
+      ]
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "size": "medium",
+      "speed": 25,
+      "traits": [],
+      "languages": [
+        "common",
+        "one-extra"
+      ]
+    },
+    {
+      "id": "elf",
+      "name": "Elf",
+      "size": "medium",
+      "speed": 30,
+      "traits": [],
+      "languages": [
+        "common",
+        "one-extra"
+      ]
+    },
+    {
+      "id": "gnome",
+      "name": "Gnome",
+      "size": "small",
+      "speed": 25,
+      "traits": [],
+      "languages": [
+        "common",
+        "one-extra"
+      ]
+    },
+    {
+      "id": "half-elf",
+      "name": "Half-Elf",
+      "size": "medium",
+      "speed": 30,
+      "traits": [],
+      "languages": [
+        "common",
+        "one-extra"
+      ]
+    },
+    {
+      "id": "halfling",
+      "name": "Halfling",
+      "size": "small",
+      "speed": 25,
+      "traits": [],
+      "languages": [
+        "common",
+        "one-extra"
+      ]
+    },
+    {
+      "id": "half-orc",
+      "name": "Half-Orc",
+      "size": "medium",
+      "speed": 30,
+      "traits": [],
+      "languages": [
+        "common",
+        "one-extra"
+      ]
+    },
+    {
+      "id": "human",
+      "name": "Human",
+      "size": "medium",
+      "speed": 30,
+      "traits": [],
+      "languages": [
+        "common",
+        "one-extra"
+      ]
+    },
+    {
+      "id": "tiefling",
+      "name": "Tiefling",
+      "size": "medium",
+      "speed": 30,
+      "traits": [],
+      "languages": [
+        "common",
+        "one-extra"
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "acolyte",
+      "name": "acolyte",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "charlatan",
+      "name": "charlatan",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "criminal",
+      "name": "criminal",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "entertainer",
+      "name": "entertainer",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "folk-hero",
+      "name": "folk-hero",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "guild-artisan",
+      "name": "guild-artisan",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "hermit",
+      "name": "hermit",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "noble",
+      "name": "noble",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "outlander",
+      "name": "outlander",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "sage",
+      "name": "sage",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "sailor",
+      "name": "sailor",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "soldier",
+      "name": "soldier",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    },
+    {
+      "id": "urchin",
+      "name": "urchin",
+      "skillProficiencies": [],
+      "toolProficiencies": [],
+      "startingEquipment": []
+    }
+  ],
+  "feats": [
+    {
+      "id": "feat-alert",
+      "name": "Alert",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-athlete",
+      "name": "Athlete",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-actor",
+      "name": "Actor",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-charger",
+      "name": "Charger",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-crossbow-expert",
+      "name": "Crossbow Expert",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-defensive-duelist",
+      "name": "Defensive Duelist",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-dual-wielder",
+      "name": "Dual Wielder",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-dungeon-delver",
+      "name": "Dungeon Delver",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-durable",
+      "name": "Durable",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-elemental-adept",
+      "name": "Elemental Adept",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-grappler",
+      "name": "Grappler",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-great-weapon-master",
+      "name": "Great Weapon Master",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-healer",
+      "name": "Healer",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-heavily-armored",
+      "name": "Heavily Armored",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-inspiring-leader",
+      "name": "Inspiring Leader",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-keen-mind",
+      "name": "Keen Mind",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-lucky",
+      "name": "Lucky",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-mage-slayer",
+      "name": "Mage Slayer",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-magic-initiate",
+      "name": "Magic Initiate",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-mobile",
+      "name": "Mobile",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-observant",
+      "name": "Observant",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-polearm-master",
+      "name": "Polearm Master",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-resilient",
+      "name": "Resilient",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-ritual-caster",
+      "name": "Ritual Caster",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-savage-attacker",
+      "name": "Savage Attacker",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-sentinel",
+      "name": "Sentinel",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-sharpshooter",
+      "name": "Sharpshooter",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-shield-master",
+      "name": "Shield Master",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-skilled",
+      "name": "Skilled",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-skulker",
+      "name": "Skulker",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-spell-sniper",
+      "name": "Spell Sniper",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-tough",
+      "name": "Tough",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-war-caster",
+      "name": "War Caster",
+      "prerequisite": null,
+      "effects": []
+    },
+    {
+      "id": "feat-weapon-master",
+      "name": "Weapon Master",
+      "prerequisite": null,
+      "effects": []
+    }
+  ],
+  "conditions": [
+    {
+      "id": "blinded",
+      "name": "blinded",
+      "effects": []
+    },
+    {
+      "id": "charmed",
+      "name": "charmed",
+      "effects": []
+    },
+    {
+      "id": "deafened",
+      "name": "deafened",
+      "effects": []
+    },
+    {
+      "id": "frightened",
+      "name": "frightened",
+      "effects": []
+    },
+    {
+      "id": "grappled",
+      "name": "grappled",
+      "effects": []
+    },
+    {
+      "id": "incapacitated",
+      "name": "incapacitated",
+      "effects": []
+    },
+    {
+      "id": "invisible",
+      "name": "invisible",
+      "effects": []
+    },
+    {
+      "id": "paralyzed",
+      "name": "paralyzed",
+      "effects": []
+    },
+    {
+      "id": "petrified",
+      "name": "petrified",
+      "effects": []
+    },
+    {
+      "id": "poisoned",
+      "name": "poisoned",
+      "effects": []
+    },
+    {
+      "id": "prone",
+      "name": "prone",
+      "effects": []
+    },
+    {
+      "id": "restrained",
+      "name": "restrained",
+      "effects": []
+    },
+    {
+      "id": "stunned",
+      "name": "stunned",
+      "effects": []
+    },
+    {
+      "id": "unconscious",
+      "name": "unconscious",
+      "effects": []
+    },
+    {
+      "id": "exhaustion",
+      "name": "exhaustion",
+      "effects": []
+    }
+  ],
+  "equipment": [
+    {
+      "id": "rusted-iron-sword",
+      "name": "Rusted Iron Sword",
+      "type": "weapon",
+      "value": 15,
+      "attack": 1,
+      "defense": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "oak-shortbow",
+      "name": "Oak Shortbow",
+      "type": "weapon",
+      "value": 25,
+      "attack": 1,
+      "defense": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "bronze-shield",
+      "name": "Bronze Shield",
+      "type": "shield",
+      "value": 10,
+      "attack": 0,
+      "defense": 2,
+      "rarity": "common"
+    },
+    {
+      "id": "wayfarer-leather",
+      "name": "Wayfarer Leather",
+      "type": "armor",
+      "value": 20,
+      "attack": 0,
+      "defense": 11,
+      "rarity": "common"
+    },
+    {
+      "id": "warden-chainmail",
+      "name": "Warden Chainmail",
+      "type": "armor",
+      "value": 75,
+      "attack": 0,
+      "defense": 16,
+      "rarity": "common"
+    },
+    {
+      "id": "healing-draught",
+      "name": "Healing Draught",
+      "type": "consumable",
+      "value": 50,
+      "attack": 0,
+      "defense": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "ember-rune",
+      "name": "Ember Rune",
+      "type": "rune",
+      "value": 125,
+      "attack": 0,
+      "defense": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "moonstone-ring",
+      "name": "Moonstone Ring",
+      "type": "accessory",
+      "value": 200,
+      "attack": 0,
+      "defense": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "traveler-pack",
+      "name": "Traveler Pack",
+      "type": "container",
+      "value": 5,
+      "attack": 0,
+      "defense": 0,
+      "rarity": "common"
+    },
+    {
+      "id": "iron-key",
+      "name": "Iron Key",
+      "type": "key",
+      "value": 1,
+      "attack": 0,
+      "defense": 0,
+      "rarity": "common"
+    }
+  ],
+  "spells": [
+    {
+      "id": "spark-bolt",
+      "name": "Spark Bolt",
+      "level": 0,
+      "school": "evocation",
+      "damage": "1d10",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "mending-light",
+      "name": "Mending Light",
+      "level": 1,
+      "school": "evocation",
+      "damage": "1d8",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "warding-circle",
+      "name": "Warding Circle",
+      "level": 1,
+      "school": "abjuration",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "frost-lance",
+      "name": "Frost Lance",
+      "level": 2,
+      "school": "evocation",
+      "damage": "3d8",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "veil-step",
+      "name": "Veil Step",
+      "level": 2,
+      "school": "conjuration",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "sunfire-burst",
+      "name": "Sunfire Burst",
+      "level": 3,
+      "school": "evocation",
+      "damage": "6d6",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "spirit-chain",
+      "name": "Spirit Chain",
+      "level": 3,
+      "school": "necromancy",
+      "damage": "4d8",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "astral-compass",
+      "name": "Astral Compass",
+      "level": 1,
+      "school": "divination",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "stone-skin",
+      "name": "Stone Skin",
+      "level": 4,
+      "school": "transmutation",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "eclipse-nova",
+      "name": "Eclipse Nova",
+      "level": 5,
+      "school": "evocation",
+      "damage": "8d6",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original game spell; configure effects and scaling in the spell editor."
+    }
+  ],
+  "monsters": [
+    {
+      "id": "ashfang-wolf",
+      "name": "Ashfang Wolf",
+      "size": "medium",
+      "hp": 13,
+      "ac": 14,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 2,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 2,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 400,
+      "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "crypt-marrow",
+      "name": "Crypt Marrow",
+      "size": "medium",
+      "hp": 22,
+      "ac": 15,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 2,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 3,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 400,
+      "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "mireling",
+      "name": "Mireling",
+      "size": "medium",
+      "hp": 9,
+      "ac": 10,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 1,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 1,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 200,
+      "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "stormwing-drake",
+      "name": "Stormwing Drake",
+      "size": "medium",
+      "hp": 52,
+      "ac": 15,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 3,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 6,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 600,
+      "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "gloam-witch",
+      "name": "Gloam Witch",
+      "size": "medium",
+      "hp": 38,
+      "ac": 13,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 4,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 2,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 800,
+      "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "vault-sentinel",
+      "name": "Vault Sentinel",
+      "size": "medium",
+      "hp": 76,
+      "ac": 18,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 5,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 7,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 1000,
+      "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "ember-troll",
+      "name": "Ember Troll",
+      "size": "medium",
+      "hp": 84,
+      "ac": 14,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 5,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 5,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 1000,
+      "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "moonlit-stalker",
+      "name": "Moonlit Stalker",
+      "size": "large",
+      "hp": 110,
+      "ac": 15,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 7,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 7,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 1400,
+      "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "hollow-knight",
+      "name": "Hollow Knight",
+      "size": "large",
+      "hp": 145,
+      "ac": 18,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 8,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 8,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 1600,
+      "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "worldroot-colossus",
+      "name": "Worldroot Colossus",
+      "size": "large",
+      "hp": 420,
+      "ac": 21,
+      "speed": 30,
+      "abilityScores": {
+        "str": 14,
+        "dex": 12,
+        "con": 14,
+        "int": 5,
+        "wis": 10,
+        "cha": 6
+      },
+      "challengeRating": 15,
+      "attacks": [
+        {
+          "name": "Claw",
+          "attackBonus": 10,
+          "damage": "1d8+2",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 3000,
+      "source": "Original Dragon Warrior Studio creature"
+    }
+  ],
+  "arpgClasses": [
+    {
+      "id": "arpg-vanguard",
+      "name": "Vanguard",
+      "role": "tank",
+      "resource": "rage",
+      "levelCap": 100,
+      "talentTreeId": "tree-0"
+    },
+    {
+      "id": "arpg-spellblade",
+      "name": "Spellblade",
+      "role": "hybrid",
+      "resource": "mana",
+      "levelCap": 100,
+      "talentTreeId": "tree-1"
+    },
+    {
+      "id": "arpg-ranger",
+      "name": "Ranger",
+      "role": "ranged",
+      "resource": "focus",
+      "levelCap": 100,
+      "talentTreeId": "tree-2"
+    },
+    {
+      "id": "arpg-shadow-rogue",
+      "name": "Shadow Rogue",
+      "role": "dps",
+      "resource": "energy",
+      "levelCap": 100,
+      "talentTreeId": "tree-3"
+    },
+    {
+      "id": "arpg-oracle",
+      "name": "Oracle",
+      "role": "healer",
+      "resource": "faith",
+      "levelCap": 100,
+      "talentTreeId": "tree-4"
+    },
+    {
+      "id": "arpg-berserker",
+      "name": "Berserker",
+      "role": "dps",
+      "resource": "rage",
+      "levelCap": 100,
+      "talentTreeId": "tree-5"
+    },
+    {
+      "id": "arpg-warden",
+      "name": "Warden",
+      "role": "tank",
+      "resource": "aether",
+      "levelCap": 100,
+      "talentTreeId": "tree-6"
+    },
+    {
+      "id": "arpg-runesmith",
+      "name": "Runesmith",
+      "role": "support",
+      "resource": "mana",
+      "levelCap": 100,
+      "talentTreeId": "tree-7"
+    },
+    {
+      "id": "arpg-dread-knight",
+      "name": "Dread Knight",
+      "role": "tank",
+      "resource": "blood",
+      "levelCap": 100,
+      "talentTreeId": "tree-8"
+    },
+    {
+      "id": "arpg-beastcaller",
+      "name": "Beastcaller",
+      "role": "summoner",
+      "resource": "focus",
+      "levelCap": 100,
+      "talentTreeId": "tree-9"
+    },
+    {
+      "id": "arpg-chronomancer",
+      "name": "Chronomancer",
+      "role": "control",
+      "resource": "aether",
+      "levelCap": 100,
+      "talentTreeId": "tree-10"
+    },
+    {
+      "id": "arpg-templar",
+      "name": "Templar",
+      "role": "support",
+      "resource": "faith",
+      "levelCap": 100,
+      "talentTreeId": "tree-11"
+    }
+  ],
+  "currencies": [
+    {
+      "id": "gold",
+      "name": "Gold",
+      "cap": 999999999
+    },
+    {
+      "id": "abyss-token",
+      "name": "Abyss Token",
+      "cap": 200,
+      "reset": "daily"
+    },
+    {
+      "id": "contract-token",
+      "name": "Contract Token",
+      "cap": 180,
+      "reset": "daily"
+    },
+    {
+      "id": "guild-seal",
+      "name": "Guild Seal",
+      "cap": 999999
+    }
+  ],
+  "professions": [
+    {
+      "id": "profession-alchemy",
+      "name": "Alchemy",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-blacksmithing",
+      "name": "Blacksmithing",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-cooking",
+      "name": "Cooking",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-enchanting",
+      "name": "Enchanting",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-engineering",
+      "name": "Engineering",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-gathering",
+      "name": "Gathering",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-herbalism",
+      "name": "Herbalism",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-jewelcrafting",
+      "name": "Jewelcrafting",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-leatherworking",
+      "name": "Leatherworking",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-mining",
+      "name": "Mining",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-tailoring",
+      "name": "Tailoring",
+      "maxRank": 100,
+      "recipes": []
+    },
+    {
+      "id": "profession-woodworking",
+      "name": "Woodworking",
+      "maxRank": 100,
+      "recipes": []
+    }
+  ],
+  "talentTrees": [
+    {
+      "id": "tree-0",
+      "classId": "arpg-vanguard",
+      "nodes": [
+        {
+          "id": "tree-0-node-0",
+          "name": "Vanguard Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-1",
+          "name": "Vanguard Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-0-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-2",
+          "name": "Vanguard Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-0-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-3",
+          "name": "Vanguard Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-4",
+          "name": "Vanguard Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-0-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-5",
+          "name": "Vanguard Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-0-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-6",
+          "name": "Vanguard Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-7",
+          "name": "Vanguard Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-0-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-8",
+          "name": "Vanguard Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-0-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-9",
+          "name": "Vanguard Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-10",
+          "name": "Vanguard Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-0-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-0-node-11",
+          "name": "Vanguard Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-0-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-1",
+      "classId": "arpg-spellblade",
+      "nodes": [
+        {
+          "id": "tree-1-node-0",
+          "name": "Spellblade Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-1",
+          "name": "Spellblade Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-1-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-2",
+          "name": "Spellblade Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-1-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-3",
+          "name": "Spellblade Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-4",
+          "name": "Spellblade Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-1-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-5",
+          "name": "Spellblade Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-1-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-6",
+          "name": "Spellblade Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-7",
+          "name": "Spellblade Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-1-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-8",
+          "name": "Spellblade Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-1-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-9",
+          "name": "Spellblade Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-10",
+          "name": "Spellblade Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-1-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-1-node-11",
+          "name": "Spellblade Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-1-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-2",
+      "classId": "arpg-ranger",
+      "nodes": [
+        {
+          "id": "tree-2-node-0",
+          "name": "Ranger Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-1",
+          "name": "Ranger Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-2-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-2",
+          "name": "Ranger Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-2-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-3",
+          "name": "Ranger Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-4",
+          "name": "Ranger Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-2-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-5",
+          "name": "Ranger Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-2-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-6",
+          "name": "Ranger Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-7",
+          "name": "Ranger Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-2-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-8",
+          "name": "Ranger Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-2-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-9",
+          "name": "Ranger Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-10",
+          "name": "Ranger Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-2-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-2-node-11",
+          "name": "Ranger Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-2-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-3",
+      "classId": "arpg-shadow-rogue",
+      "nodes": [
+        {
+          "id": "tree-3-node-0",
+          "name": "Shadow Rogue Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-1",
+          "name": "Shadow Rogue Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-3-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-2",
+          "name": "Shadow Rogue Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-3-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-3",
+          "name": "Shadow Rogue Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-4",
+          "name": "Shadow Rogue Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-3-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-5",
+          "name": "Shadow Rogue Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-3-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-6",
+          "name": "Shadow Rogue Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-7",
+          "name": "Shadow Rogue Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-3-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-8",
+          "name": "Shadow Rogue Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-3-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-9",
+          "name": "Shadow Rogue Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-10",
+          "name": "Shadow Rogue Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-3-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-3-node-11",
+          "name": "Shadow Rogue Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-3-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-4",
+      "classId": "arpg-oracle",
+      "nodes": [
+        {
+          "id": "tree-4-node-0",
+          "name": "Oracle Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-1",
+          "name": "Oracle Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-4-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-2",
+          "name": "Oracle Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-4-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-3",
+          "name": "Oracle Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-4",
+          "name": "Oracle Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-4-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-5",
+          "name": "Oracle Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-4-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-6",
+          "name": "Oracle Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-7",
+          "name": "Oracle Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-4-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-8",
+          "name": "Oracle Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-4-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-9",
+          "name": "Oracle Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-10",
+          "name": "Oracle Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-4-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-4-node-11",
+          "name": "Oracle Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-4-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-5",
+      "classId": "arpg-berserker",
+      "nodes": [
+        {
+          "id": "tree-5-node-0",
+          "name": "Berserker Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-1",
+          "name": "Berserker Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-5-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-2",
+          "name": "Berserker Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-5-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-3",
+          "name": "Berserker Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-4",
+          "name": "Berserker Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-5-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-5",
+          "name": "Berserker Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-5-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-6",
+          "name": "Berserker Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-7",
+          "name": "Berserker Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-5-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-8",
+          "name": "Berserker Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-5-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-9",
+          "name": "Berserker Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-10",
+          "name": "Berserker Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-5-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-5-node-11",
+          "name": "Berserker Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-5-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-6",
+      "classId": "arpg-warden",
+      "nodes": [
+        {
+          "id": "tree-6-node-0",
+          "name": "Warden Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-1",
+          "name": "Warden Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-6-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-2",
+          "name": "Warden Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-6-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-3",
+          "name": "Warden Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-4",
+          "name": "Warden Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-6-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-5",
+          "name": "Warden Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-6-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-6",
+          "name": "Warden Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-7",
+          "name": "Warden Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-6-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-8",
+          "name": "Warden Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-6-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-9",
+          "name": "Warden Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-10",
+          "name": "Warden Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-6-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-6-node-11",
+          "name": "Warden Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-6-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-7",
+      "classId": "arpg-runesmith",
+      "nodes": [
+        {
+          "id": "tree-7-node-0",
+          "name": "Runesmith Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-1",
+          "name": "Runesmith Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-7-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-2",
+          "name": "Runesmith Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-7-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-3",
+          "name": "Runesmith Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-4",
+          "name": "Runesmith Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-7-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-5",
+          "name": "Runesmith Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-7-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-6",
+          "name": "Runesmith Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-7",
+          "name": "Runesmith Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-7-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-8",
+          "name": "Runesmith Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-7-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-9",
+          "name": "Runesmith Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-10",
+          "name": "Runesmith Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-7-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-7-node-11",
+          "name": "Runesmith Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-7-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-8",
+      "classId": "arpg-dread-knight",
+      "nodes": [
+        {
+          "id": "tree-8-node-0",
+          "name": "Dread Knight Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-1",
+          "name": "Dread Knight Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-8-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-2",
+          "name": "Dread Knight Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-8-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-3",
+          "name": "Dread Knight Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-4",
+          "name": "Dread Knight Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-8-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-5",
+          "name": "Dread Knight Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-8-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-6",
+          "name": "Dread Knight Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-7",
+          "name": "Dread Knight Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-8-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-8",
+          "name": "Dread Knight Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-8-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-9",
+          "name": "Dread Knight Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-10",
+          "name": "Dread Knight Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-8-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-8-node-11",
+          "name": "Dread Knight Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-8-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-9",
+      "classId": "arpg-beastcaller",
+      "nodes": [
+        {
+          "id": "tree-9-node-0",
+          "name": "Beastcaller Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-1",
+          "name": "Beastcaller Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-9-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-2",
+          "name": "Beastcaller Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-9-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-3",
+          "name": "Beastcaller Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-4",
+          "name": "Beastcaller Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-9-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-5",
+          "name": "Beastcaller Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-9-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-6",
+          "name": "Beastcaller Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-7",
+          "name": "Beastcaller Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-9-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-8",
+          "name": "Beastcaller Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-9-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-9",
+          "name": "Beastcaller Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-10",
+          "name": "Beastcaller Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-9-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-9-node-11",
+          "name": "Beastcaller Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-9-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-10",
+      "classId": "arpg-chronomancer",
+      "nodes": [
+        {
+          "id": "tree-10-node-0",
+          "name": "Chronomancer Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-1",
+          "name": "Chronomancer Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-10-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-2",
+          "name": "Chronomancer Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-10-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-3",
+          "name": "Chronomancer Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-4",
+          "name": "Chronomancer Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-10-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-5",
+          "name": "Chronomancer Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-10-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-6",
+          "name": "Chronomancer Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-7",
+          "name": "Chronomancer Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-10-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-8",
+          "name": "Chronomancer Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-10-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-9",
+          "name": "Chronomancer Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-10",
+          "name": "Chronomancer Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-10-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-10-node-11",
+          "name": "Chronomancer Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-10-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tree-11",
+      "classId": "arpg-templar",
+      "nodes": [
+        {
+          "id": "tree-11-node-0",
+          "name": "Templar Talent 1",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-1",
+          "name": "Templar Talent 2",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-11-node-0"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-2",
+          "name": "Templar Talent 3",
+          "tier": 1,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-11-node-1"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-3",
+          "name": "Templar Talent 4",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-4",
+          "name": "Templar Talent 5",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-11-node-3"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-5",
+          "name": "Templar Talent 6",
+          "tier": 2,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-11-node-4"
+          ],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-6",
+          "name": "Templar Talent 7",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-7",
+          "name": "Templar Talent 8",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-11-node-6"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-8",
+          "name": "Templar Talent 9",
+          "tier": 3,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-11-node-7"
+          ],
+          "effect": {
+            "stat": "damage",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-9",
+          "name": "Templar Talent 10",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [],
+          "effect": {
+            "stat": "health",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-10",
+          "name": "Templar Talent 11",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-11-node-9"
+          ],
+          "effect": {
+            "stat": "cooldown",
+            "value": 2
+          }
+        },
+        {
+          "id": "tree-11-node-11",
+          "name": "Templar Talent 12",
+          "tier": 4,
+          "maxRanks": 5,
+          "prerequisites": [
+            "tree-11-node-10"
+          ],
+          "effect": {
+            "stat": "resource",
+            "value": 2
+          }
+        }
+      ]
+    }
+  ],
+  "world": {
+    "regions": [
+      {
+        "id": "region-1",
+        "name": "Greenward March",
+        "levelMin": 1,
+        "levelMax": 10,
+        "biome": "forest"
+      },
+      {
+        "id": "region-2",
+        "name": "Ashen Coast",
+        "levelMin": 7,
+        "levelMax": 16,
+        "biome": "coast"
+      },
+      {
+        "id": "region-3",
+        "name": "Moonfall Vale",
+        "levelMin": 13,
+        "levelMax": 22,
+        "biome": "valley"
+      },
+      {
+        "id": "region-4",
+        "name": "Ironroot Highlands",
+        "levelMin": 19,
+        "levelMax": 28,
+        "biome": "mountain"
+      },
+      {
+        "id": "region-5",
+        "name": "Gloamfen",
+        "levelMin": 25,
+        "levelMax": 34,
+        "biome": "marsh"
+      },
+      {
+        "id": "region-6",
+        "name": "Sunscar Expanse",
+        "levelMin": 31,
+        "levelMax": 40,
+        "biome": "desert"
+      },
+      {
+        "id": "region-7",
+        "name": "Frostmere",
+        "levelMin": 37,
+        "levelMax": 46,
+        "biome": "tundra"
+      },
+      {
+        "id": "region-8",
+        "name": "Cinderdeep",
+        "levelMin": 43,
+        "levelMax": 52,
+        "biome": "volcanic"
+      },
+      {
+        "id": "region-9",
+        "name": "Starfall Reach",
+        "levelMin": 49,
+        "levelMax": 58,
+        "biome": "plains"
+      },
+      {
+        "id": "region-10",
+        "name": "Thornwild",
+        "levelMin": 55,
+        "levelMax": 64,
+        "biome": "forest"
+      },
+      {
+        "id": "region-11",
+        "name": "Hollow Crown",
+        "levelMin": 61,
+        "levelMax": 70,
+        "biome": "ruins"
+      },
+      {
+        "id": "region-12",
+        "name": "Eclipse Frontier",
+        "levelMin": 67,
+        "levelMax": 76,
+        "biome": "shadow"
+      }
+    ]
+  },
+  "systems": {
+    "combat": {
+      "initiative": "d20+dexterityModifier",
+      "attack": "d20+abilityModifier+proficiencyBonus+bonuses",
+      "spellSaveDc": "8+proficiencyBonus+spellcastingAbilityModifier",
+      "armorClass": "armorBase+dexterityModifierCapped+shield+bonuses"
+    },
+    "progression": {
+      "maxLevel": 20
+    },
+    "inventory": {
+      "stackLimit": 99,
+      "equipmentSlots": [
+        "head",
+        "shoulders",
+        "chest",
+        "hands",
+        "legs",
+        "feet",
+        "mainHand",
+        "offHand",
+        "neck",
+        "ring1",
+        "ring2",
+        "relic",
+        "artifact"
+      ]
+    },
+    "arpg": {
+      "rarities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary",
+        "exotic",
+        "mythical"
+      ],
+      "grades": [
+        "F",
+        "E",
+        "D",
+        "C",
+        "B",
+        "A",
+        "S",
+        "SS",
+        "SSS"
+      ],
+      "stars": 12,
+      "levelCap": 720,
+      "stats": [
+        "STR",
+        "DEX",
+        "CON",
+        "INT",
+        "WIS",
+        "VIT",
+        "SPI",
+        "LCK",
+        "WIL",
+        "CHA"
+      ],
+      "resources": [
+        "HP",
+        "MP",
+        "STA",
+        "Rage",
+        "Energy",
+        "Focus",
+        "Faith",
+        "Aether",
+        "Heat",
+        "Sanity"
+      ],
+      "damageTypes": [
+        "physical",
+        "fire",
+        "ice",
+        "lightning",
+        "light",
+        "dark",
+        "poison",
+        "bleed",
+        "void",
+        "chaos",
+        "true"
+      ]
+    }
+  },
+  "provenance": {
+    "dragonWarriorJS": "Submodule only; no root license verified. Import assets from a local authorized checkout only; do not redistribute without permission."
+  }
+}
