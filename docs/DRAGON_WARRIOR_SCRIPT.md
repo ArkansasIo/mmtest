@@ -54,7 +54,7 @@ function onUpdate(delta) {
 | Engine.spawn(name, x, y) | Create a scripted object through the Studio scene bridge |
 | Engine.find(id) | Find an exposed scene object by ID |
 
-The editor currently supplies a scene bridge for spawning and looking up scene objects. Additional game APIs (combat, inventory, quests, AI, networking and save data) should be added as explicit, documented host bindings rather than granting scripts unrestricted access.
+The editor currently supplies a scene bridge for spawning and looking up scene objects, plus entity-level script attachment. Additional game APIs (combat, inventory, quests, AI, networking and save data) should be added as explicit, documented host bindings rather than granting scripts unrestricted access.
 
 ## Script lifecycle
 
