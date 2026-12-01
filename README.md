@@ -81,3 +81,8 @@ The browser workbench includes a native map editor port for the 28 map regions d
 ## ARPG editor suite
 
 The browser IDE now includes dedicated ARPG authoring workspaces under the **ARPG** and **ARPG Editors** menus. The suite covers classes/jobs, races/species, attributes/resources, talent trees, skills/abilities, combat and damage, enemies/bosses, PvP, equipment/affixes, loot tables, inventory/storage, quests/campaign, dungeons/trials, raids/world bosses, world regions, factions/reputation, crafting/professions, economy/vendors, and HUD/menu layouts. Each workspace provides record creation, editing, deletion, filtering, local persistence, JSON import/export, and shared identifier validation. These are data-authoring tools; full runtime execution of every authored mechanic remains a separate integration task. See [ARPG editor guide](docs/WORKBENCH_GUIDE.md#arpg-editor-suite).
+
+
+## Dragon Warrior Script (DWS)
+
+Dragon Warrior Studio includes a first-party, sandboxed, object-oriented scripting language inspired by Java, JavaScript and Lua. DWS provides classes, constructors, methods, inheritance, variables, functions, arrays, objects, conditionals, loops, math helpers and engine lifecycle callbacks. Open the **Script IDE** editor tab or **Scripting** menu to create, save, run and step through scripts. Its initial engine bindings include logging, Vector2, scene object spawning and lookup. Scripts execute in a restricted interpreter with an instruction budget rather than unrestricted JavaScript evaluation. See [the DWS language guide](docs/DRAGON_WARRIOR_SCRIPT.md) for syntax, API and current limitations.
