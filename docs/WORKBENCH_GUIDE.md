@@ -74,3 +74,18 @@ The project is saved in browser storage under `dw-rpg-maker-project-v1`; use Exp
 ## In-game environment runtime
 
 `engine/environment-runtime.js` exposes `DWEngine.Environment2D` and `DWEnvironment.create(options)`. Attach an instance to a scene using `scene.setEnvironment(environment)`. `Scene2D.update(dt)` advances the clock and zone triggers. Event pages can be invoked with `environment.interact(eventId)`; commands are restricted to the documented switch, variable, message, weather, tint, transfer, heal, and interaction types. This is a new RPG Maker-inspired runtime layer, not full RPG Maker MV/MZ compatibility. The current visual map editor stores tile indices and terrain categories; full sprite-sheet autotiling, collision painting, pathfinding, and battle scene execution remain future integration work.
+
+
+## Project settings
+
+Use **Project → Project Settings** to edit General, Display & Rendering, Physics & Simulation, Input & Controllers, Audio, Gameplay & Localization, Accessibility, Platform & Network, and Build & Export settings. The configuration is stored separately in browser local storage under `dw-project-settings-v1`. Use Export Settings to create a JSON backup, Import JSON to restore one, and Reset Defaults to restore the schema defaults. Invalid values are blocked; incomplete online endpoints produce a warning.
+
+Runtime access:
+
+```js
+const settings = window.DWProjectSettings.get();
+const result = window.DWProjectSettings.validate(settings);
+const json = window.DWProjectSettings.exportJSON();
+```
+
+Resolution and clear color are applied when a new Renderer2D is created. Input2D reads configured keyboard action bindings and standard gamepad axes/buttons. Audio, accessibility, native platform, and online-service options are configuration only until their corresponding subsystems are implemented. See [Engine Feature Inventory](ENGINE_FEATURE_INVENTORY.md) for the full system status and remaining work.
