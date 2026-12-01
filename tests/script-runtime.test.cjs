@@ -19,7 +19,7 @@ test('loads DWS runtime before editor and IDE after ARPG tools', () => {
 });
 test('supports classes, constructors, instance fields and methods', () => {
   const w = loadRuntime();
-  const result = w.DWScript.run(\`
+  const result = w.DWScript.run(`
     class Actor {
       init(name, hp) { this.name = name; this.hp = hp; }
       hit(amount) { this.hp = this.hp - amount; return this.hp; }
@@ -27,12 +27,12 @@ test('supports classes, constructors, instance fields and methods', () => {
     let hero = new Actor("Knight", 100);
     print(hero.name);
     print(hero.hit(25));
-  \`);
+  `);
   assert.deepEqual(Array.from(result.output), ['Knight', '75']);
 });
 test('supports functions, conditionals, loops, arrays, objects and math', () => {
   const w = loadRuntime();
-  const result = w.DWScript.run(\`
+  const result = w.DWScript.run(`
     function sumTo(n) {
       let total = 0;
       for (let i = 1; i <= n; i++) { total += i; }
@@ -42,12 +42,12 @@ test('supports functions, conditionals, loops, arrays, objects and math', () => 
     let config = {level: 12, enabled: true};
     if (config.enabled && values[1] == 4) print(sumTo(config.level));
     print(Math.clamp(150, 0, 100));
-  \`);
+  `);
   assert.deepEqual(Array.from(result.output), ['78', '100']);
 });
 test('supports inheritance and parent method lookup', () => {
   const w = loadRuntime();
-  const result = w.DWScript.run(\`
+  const result = w.DWScript.run(`
     class Base {
       init() { this.value = 7; }
       getValue() { return this.value; }
@@ -58,16 +58,16 @@ test('supports inheritance and parent method lookup', () => {
     let h = new Hero();
     h.boost();
     print(h.getValue());
-  \`);
+  `);
   assert.deepEqual(Array.from(result.output), ['12']);
 });
 test('exposes engine API and script component lifecycle callbacks', () => {
   const w = loadRuntime();
   const spawned = [];
-  const component = new w.DWScript.ScriptComponent(\`
+  const component = new w.DWScript.ScriptComponent(`
     function onStart() { Engine.spawn("Player", 10, 20); print("started"); }
     function onUpdate(dt) { print(dt > 0); }
-  \`, {spawn: (...args) => spawned.push(args), time: 0});
+  `, {spawn: (...args) => spawned.push(args), time: 0});
   assert.deepEqual(Array.from(component.start()), ['started']);
   component.update(1 / 60);
   assert.deepEqual(spawned, [['Player', 10, 20]]);
