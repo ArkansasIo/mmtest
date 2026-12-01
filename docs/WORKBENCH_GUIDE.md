@@ -25,6 +25,8 @@ This is a browser-based authoring workbench foundation. The map painter and reco
 
 The **Data Bridge** workspace imports JSON files from editor exports and normalizes common field and collection names into the engine's canonical v1 database: items, spells, monsters, monster zones, shops, treasure chests, dialogue and maps. It supports common aliases such as `equipment`, `magic`, `monsterStats`, `monsterGroups`, `treasureChests`, `texts`, and `towns`. Imported data is saved in browser storage under `dw-canonical-game-database-v1`.
 
+The 16 × 10 terrain painter is also synchronized into the canonical database as a `workbench-overworld` map with a 160-cell `tilemap` layer, tile size, and terrain index legend. This prevents the editor's painted map from being silently omitted when syncing data to the runtime.
+
 The runtime exposes `DWEngine.getGameDatabase()` and `DWEngine.importGameDatabase(json)` for retrieving or importing the normalized database. Use **Data Bridge → Export Canonical Database** to download a normalized JSON file for a game build. The bridge is an adapter foundation: source-specific binary formats, project files, and any undocumented schemas still require inspection of the actual upstream repositories before direct native-format adapters can be written.
 
 The upstream source import workflow is configured but its source snapshots are not yet present in this repository. Run **Actions → Import upstream source repositories → Run workflow** to import the nine MIT-licensed editor repositories. DragonWarriorJS remains a submodule reference until its redistribution license is confirmed.
