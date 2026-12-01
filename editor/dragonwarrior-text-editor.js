@@ -1,4 +1,4 @@
-/* Browser port of the MIT DragonWarriorTextEditor text-bank workflows. */
+/* Browser port of the MIT DragonWarriorTextEditor text-bank workflows. Reference: Shawn M. Crawford, https://github.com/sleepy9090/DragonWarriorTextEditor; upstream LICENSE is preserved under upstream/DragonWarriorTextEditor/. */
 (()=>{'use strict';
 const KEY='dw-dragonwarrior-text-banks-v1';
 const CATEGORIES=[
