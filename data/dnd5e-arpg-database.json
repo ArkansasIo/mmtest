@@ -3599,5 +3599,1309 @@
   },
   "provenance": {
     "dragonWarriorJS": "Submodule only; no root license verified. Import assets from a local authorized checkout only; do not redistribute without permission."
+  },
+  "factions": [
+    {
+      "id": "crown-of-aelmoor",
+      "name": "Crown of Aelmoor",
+      "category": "kingdom",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "silver-oath",
+      "name": "Silver Oath",
+      "category": "knightly order",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "veil-scribes",
+      "name": "Veil Scribes",
+      "category": "arcane society",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "thornbound",
+      "name": "Thornbound",
+      "category": "druidic circle",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "ashen-covenant",
+      "name": "Ashen Covenant",
+      "category": "frontier militia",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "deepdelvers",
+      "name": "Deepdelvers",
+      "category": "miners guild",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "dawnwardens",
+      "name": "Dawnwardens",
+      "category": "temple order",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "night-market",
+      "name": "Night Market",
+      "category": "traders syndicate",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "free-captains",
+      "name": "Free Captains",
+      "category": "maritime league",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "wild-hunt",
+      "name": "Wild Hunt",
+      "category": "ranger conclave",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "eclipse-cult",
+      "name": "Eclipse Cult",
+      "category": "antagonist faction",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "wayfarers",
+      "name": "Wayfarers",
+      "category": "adventurer guild",
+      "maxReputation": 10000,
+      "tiers": [
+        {
+          "name": "Neutral",
+          "threshold": 0
+        },
+        {
+          "name": "Friendly",
+          "threshold": 1000
+        },
+        {
+          "name": "Honored",
+          "threshold": 3000
+        },
+        {
+          "name": "Revered",
+          "threshold": 6000
+        },
+        {
+          "name": "Exalted",
+          "threshold": 9000
+        }
+      ],
+      "rewards": []
+    }
+  ],
+  "dungeonsData": [
+    {
+      "id": "dungeon-1",
+      "name": "Rootbound Catacombs",
+      "type": "dungeon",
+      "levelMin": 1,
+      "levelMax": 10,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-1"
+    },
+    {
+      "id": "dungeon-2",
+      "name": "Saltglass Grotto",
+      "type": "dungeon",
+      "levelMin": 7,
+      "levelMax": 16,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-2"
+    },
+    {
+      "id": "dungeon-3",
+      "name": "Moonfall Observatory",
+      "type": "dungeon",
+      "levelMin": 13,
+      "levelMax": 22,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-3"
+    },
+    {
+      "id": "dungeon-4",
+      "name": "Ironroot Vault",
+      "type": "dungeon",
+      "levelMin": 19,
+      "levelMax": 28,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-4"
+    },
+    {
+      "id": "dungeon-5",
+      "name": "Gloamfen Hollow",
+      "type": "dungeon",
+      "levelMin": 25,
+      "levelMax": 34,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-5"
+    },
+    {
+      "id": "dungeon-6",
+      "name": "Sunken Reliquary",
+      "type": "dungeon",
+      "levelMin": 31,
+      "levelMax": 40,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-6"
+    },
+    {
+      "id": "dungeon-7",
+      "name": "Frostmere Bastion",
+      "type": "dungeon",
+      "levelMin": 37,
+      "levelMax": 46,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-7"
+    },
+    {
+      "id": "dungeon-8",
+      "name": "Cinderdeep Forge",
+      "type": "dungeon",
+      "levelMin": 43,
+      "levelMax": 52,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-8"
+    },
+    {
+      "id": "dungeon-9",
+      "name": "Starfall Archive",
+      "type": "dungeon",
+      "levelMin": 49,
+      "levelMax": 58,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-9"
+    },
+    {
+      "id": "dungeon-10",
+      "name": "Thornwild Sanctum",
+      "type": "dungeon",
+      "levelMin": 55,
+      "levelMax": 64,
+      "partyMin": 1,
+      "partyMax": 5,
+      "bossIds": [],
+      "mechanics": [
+        "trash encounters",
+        "elite encounter",
+        "final guardian"
+      ],
+      "lootTableId": "loot-dungeon-10"
+    }
+  ],
+  "raids": [
+    {
+      "id": "raid-ashen-citadel",
+      "name": "Ashen Citadel",
+      "difficulty": [
+        "normal",
+        "heroic",
+        "mythic"
+      ],
+      "requiredLevel": 50,
+      "partySize": 10,
+      "wingCount": 3,
+      "bossIds": [
+        "citadel-warden",
+        "ash-prince",
+        "eclipse-regent"
+      ],
+      "lockout": "weekly",
+      "mechanics": [
+        "adds",
+        "area telegraphs",
+        "phase transitions"
+      ],
+      "lootTableId": "loot-ashen-citadel"
+    },
+    {
+      "id": "raid-worldroot-heart",
+      "name": "Worldroot Heart",
+      "difficulty": [
+        "normal",
+        "heroic"
+      ],
+      "requiredLevel": 65,
+      "partySize": 8,
+      "wingCount": 2,
+      "bossIds": [
+        "root-colossus",
+        "spore-matriarch"
+      ],
+      "lockout": "weekly",
+      "mechanics": [
+        "environmental hazards",
+        "interrupts",
+        "healing checks"
+      ],
+      "lootTableId": "loot-worldroot"
+    },
+    {
+      "id": "raid-eclipse-throne",
+      "name": "Eclipse Throne",
+      "difficulty": [
+        "normal",
+        "heroic",
+        "mythic"
+      ],
+      "requiredLevel": 80,
+      "partySize": 12,
+      "wingCount": 4,
+      "bossIds": [
+        "void-herald",
+        "twilight-twins",
+        "malgreth-echo"
+      ],
+      "lockout": "weekly",
+      "mechanics": [
+        "light-dark polarity",
+        "split party",
+        "multi-phase arc boss"
+      ],
+      "lootTableId": "loot-eclipse"
+    }
+  ],
+  "quests": [
+    {
+      "id": "main-001",
+      "name": "A Light in the Marches",
+      "type": "main",
+      "chapter": 1,
+      "level": 1,
+      "objectives": [
+        {
+          "type": "talk",
+          "targetId": "npc-waykeeper"
+        },
+        {
+          "type": "kill",
+          "targetId": "ashfang-wolf",
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "xp": 100,
+        "gold": 25
+      }
+    },
+    {
+      "id": "main-002",
+      "name": "The Broken Seal",
+      "type": "main",
+      "chapter": 1,
+      "level": 3,
+      "prerequisites": [
+        "main-001"
+      ],
+      "objectives": [
+        {
+          "type": "collect",
+          "targetId": "seal-fragment",
+          "count": 3
+        },
+        {
+          "type": "interact",
+          "targetId": "old-shrine"
+        }
+      ],
+      "rewards": {
+        "xp": 250,
+        "gold": 50
+      }
+    },
+    {
+      "id": "main-003",
+      "name": "Echoes Below",
+      "type": "main",
+      "chapter": 2,
+      "level": 6,
+      "prerequisites": [
+        "main-002"
+      ],
+      "objectives": [
+        {
+          "type": "clear",
+          "targetId": "dungeon-1"
+        }
+      ],
+      "rewards": {
+        "xp": 600,
+        "gold": 100
+      }
+    },
+    {
+      "id": "daily-001",
+      "name": "Cull the Mirelings",
+      "type": "daily",
+      "level": 5,
+      "reset": "daily",
+      "objectives": [
+        {
+          "type": "kill",
+          "targetId": "mireling",
+          "count": 8
+        }
+      ],
+      "rewards": {
+        "xp": 250,
+        "currency": "abyss-token",
+        "amount": 10
+      }
+    },
+    {
+      "id": "daily-002",
+      "name": "Supply the Wardens",
+      "type": "daily",
+      "level": 10,
+      "reset": "daily",
+      "objectives": [
+        {
+          "type": "collect",
+          "targetId": "iron-ore",
+          "count": 12
+        }
+      ],
+      "rewards": {
+        "xp": 300,
+        "currency": "contract-token",
+        "amount": 5
+      }
+    },
+    {
+      "id": "guild-001",
+      "name": "Guild Expedition",
+      "type": "guild",
+      "level": 15,
+      "objectives": [
+        {
+          "type": "clear",
+          "targetId": "dungeon-3"
+        }
+      ],
+      "rewards": {
+        "xp": 1000,
+        "currency": "guild-seal",
+        "amount": 15
+      }
+    }
+  ],
+  "lootTables": [
+    {
+      "id": "loot-common-field",
+      "name": "Field Encounter Rewards",
+      "rolls": 1,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 60,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "itemId": "rusted-iron-sword",
+          "weight": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "itemId": "ember-rune",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-1",
+      "name": "Rootbound Catacombs Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-2",
+      "name": "Saltglass Grotto Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-3",
+      "name": "Moonfall Observatory Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-4",
+      "name": "Ironroot Vault Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-5",
+      "name": "Gloamfen Hollow Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-6",
+      "name": "Sunken Reliquary Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-7",
+      "name": "Frostmere Bastion Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-8",
+      "name": "Cinderdeep Forge Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-9",
+      "name": "Starfall Archive Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-dungeon-10",
+      "name": "Thornwild Sanctum Rewards",
+      "rolls": 2,
+      "entries": [
+        {
+          "itemId": "healing-draught",
+          "weight": 45,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-ashen-citadel",
+      "name": "Ashen Citadel Rewards",
+      "rolls": 3,
+      "entries": [
+        {
+          "itemId": "ember-rune",
+          "weight": 35,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "itemId": "moonstone-ring",
+          "weight": 15,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "loot-worldroot",
+      "name": "Worldroot Heart Rewards",
+      "rolls": 3,
+      "entries": [
+        {
+          "itemId": "moonstone-ring",
+          "weight": 25,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "itemId": "ember-rune",
+          "weight": 25,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "loot-eclipse",
+      "name": "Eclipse Throne Rewards",
+      "rolls": 4,
+      "entries": [
+        {
+          "itemId": "moonstone-ring",
+          "weight": 20,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "itemId": "ember-rune",
+          "weight": 30,
+          "min": 1,
+          "max": 3
+        }
+      ]
+    }
+  ],
+  "maps": [
+    {
+      "id": "aelmoor-overworld",
+      "name": "Aelmoor Overworld",
+      "kind": "overworld",
+      "width": 64,
+      "height": 64,
+      "tileSize": 32,
+      "source": "Original world map layout",
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-1",
+      "name": "Rootbound Catacombs",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-2",
+      "name": "Saltglass Grotto",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-3",
+      "name": "Moonfall Observatory",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-4",
+      "name": "Ironroot Vault",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-5",
+      "name": "Gloamfen Hollow",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-6",
+      "name": "Sunken Reliquary",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-7",
+      "name": "Frostmere Bastion",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-8",
+      "name": "Cinderdeep Forge",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-9",
+      "name": "Starfall Archive",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    },
+    {
+      "id": "map-dungeon-10",
+      "name": "Thornwild Sanctum",
+      "kind": "dungeon",
+      "width": 32,
+      "height": 32,
+      "tileSize": 32,
+      "warps": []
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc-waykeeper",
+      "name": "Mira the Waykeeper",
+      "role": "quest-giver",
+      "factionId": "wayfarers",
+      "dialogueId": "dialogue-waykeeper"
+    },
+    {
+      "id": "npc-forgemaster",
+      "name": "Brom the Forgemaster",
+      "role": "blacksmith",
+      "factionId": "deepdelvers"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dialogue-waykeeper",
+      "npcId": "npc-waykeeper",
+      "startNodeId": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "text": "The roads are no longer safe. Will you help the Marches?",
+          "choices": [
+            {
+              "text": "I will help.",
+              "next": "accept"
+            },
+            {
+              "text": "Not now.",
+              "next": "decline"
+            }
+          ]
+        },
+        {
+          "id": "accept",
+          "text": "Begin with the wolves near the old road.",
+          "choices": []
+        },
+        {
+          "id": "decline",
+          "text": "Return when you are ready.",
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "shops": [
+    {
+      "id": "shop-wayfarer",
+      "name": "Wayfarer Supply",
+      "factionId": "wayfarers",
+      "inventory": [
+        {
+          "itemId": "healing-draught",
+          "stock": 20,
+          "priceOverride": 50
+        },
+        {
+          "itemId": "traveler-pack",
+          "stock": 10,
+          "priceOverride": 5
+        }
+      ]
+    },
+    {
+      "id": "shop-forge",
+      "name": "Deepdelver Forge",
+      "factionId": "deepdelvers",
+      "inventory": [
+        {
+          "itemId": "rusted-iron-sword",
+          "stock": 5
+        },
+        {
+          "itemId": "bronze-shield",
+          "stock": 5
+        }
+      ]
+    }
+  ],
+  "craftingRecipes": [
+    {
+      "id": "recipe-healing-draught",
+      "name": "Brew Healing Draught",
+      "profession": "Alchemy",
+      "requiredRank": 1,
+      "materials": [
+        {
+          "itemId": "moon-herb",
+          "quantity": 2
+        },
+        {
+          "itemId": "clear-water",
+          "quantity": 1
+        }
+      ],
+      "outputItemId": "healing-draught",
+      "outputQuantity": 1,
+      "experience": 10
+    },
+    {
+      "id": "recipe-iron-sword",
+      "name": "Forge Iron Sword",
+      "profession": "Blacksmithing",
+      "requiredRank": 1,
+      "materials": [
+        {
+          "itemId": "iron-ore",
+          "quantity": 3
+        }
+      ],
+      "outputItemId": "rusted-iron-sword",
+      "outputQuantity": 1,
+      "experience": 15
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first-victory",
+      "name": "First Victory",
+      "criteria": {
+        "type": "kill",
+        "count": 1
+      },
+      "reward": {
+        "title": "Initiate"
+      }
+    },
+    {
+      "id": "dungeon-delver",
+      "name": "Dungeon Delver",
+      "criteria": {
+        "type": "dungeon-clear",
+        "count": 1
+      },
+      "reward": {
+        "currency": "gold",
+        "amount": 100
+      }
+    }
+  ],
+  "arpgProgression": {
+    "levelCap": 720,
+    "seasonLengthDays": 90,
+    "rankGrades": [
+      "F",
+      "E",
+      "D",
+      "C",
+      "B",
+      "A",
+      "S",
+      "SS",
+      "SSS"
+    ],
+    "rankStars": 12,
+    "rarities": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "exotic",
+      "mythical"
+    ],
+    "attributes": [
+      "STR",
+      "DEX",
+      "CON",
+      "INT",
+      "WIS",
+      "VIT",
+      "SPI",
+      "LCK",
+      "WIL",
+      "CHA"
+    ],
+    "resources": [
+      "HP",
+      "MP",
+      "STA",
+      "Rage",
+      "Energy",
+      "Focus",
+      "Faith",
+      "Aether",
+      "Heat",
+      "Sanity"
+    ],
+    "damageTypes": [
+      "physical",
+      "fire",
+      "ice",
+      "lightning",
+      "light",
+      "dark",
+      "poison",
+      "bleed",
+      "void",
+      "chaos",
+      "true"
+    ],
+    "equipmentSlots": [
+      "head",
+      "shoulders",
+      "chest",
+      "hands",
+      "legs",
+      "feet",
+      "mainHand",
+      "offHand",
+      "neck",
+      "ring1",
+      "ring2",
+      "relic",
+      "artifact"
+    ]
   }
 }
