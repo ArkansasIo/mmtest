@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "license": "Original Dragon Warrior Studio artwork",
+  "sprites": [
+    {
+      "id": "hero",
+      "src": "./assets/sprites/hero.svg",
+      "format": "svg",
+      "original": true
+    },
+    {
+      "id": "slime",
+      "src": "./assets/sprites/slime.svg",
+      "format": "svg",
+      "original": true
+    },
+    {
+      "id": "drake",
+      "src": "./assets/sprites/drake.svg",
+      "format": "svg",
+      "original": true
+    },
+    {
+      "id": "chest",
+      "src": "./assets/sprites/chest.svg",
+      "format": "svg",
+      "original": true
+    },
+    {
+      "id": "tree",
+      "src": "./assets/sprites/tree.svg",
+      "format": "svg",
+      "original": true
+    },
+    {
+      "id": "house",
+      "src": "./assets/sprites/house.svg",
+      "format": "svg",
+      "original": true
+    },
+    {
+      "id": "sword",
+      "src": "./assets/sprites/sword.svg",
+      "format": "svg",
+      "original": true
+    },
+    {
+      "id": "potion",
+      "src": "./assets/sprites/potion.svg",
+      "format": "svg",
+      "original": true
+    }
+  ],
+  "atlas": "./assets/original-rpg-sprite-atlas.svg",
+  "upstream": {
+    "repository": "https://github.com/bobbylight/DragonWarriorJS",
+    "integration": "local user-selected file import only",
+    "redistribution": "not authorized; no root license verified"
+  }
+}
