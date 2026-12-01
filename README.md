@@ -71,3 +71,8 @@ The IDE now includes page-based workspaces for world maps, towns/dungeons, UI la
 ### Canonical game-data bridge
 
 Open **Data Bridge** in the editor to import common JSON exports from the Dragon Warrior data editors and normalize them into the shared v1 runtime database (items, spells, monsters, zones, shops, chests, dialogue and maps). The runtime exposes `DWEngine.getGameDatabase()` and `DWEngine.importGameDatabase(json)`. Export a normalized database from the Data Bridge page for use in game builds. See [Workbench Guide](docs/WORKBENCH_GUIDE.md). Source-specific formats still require inspection after the upstream repositories are imported.
+
+
+### NES Map Editor
+
+The browser workbench includes a native map editor port for the 28 map regions described by the imported Dragon Warrior Town & Dungeon Editor. It supports 4-bit tile painting, compatible ROM region import, safe copy-based ROM patch export, and standalone map JSON. See [the workbench guide](docs/WORKBENCH_GUIDE.md#nes-town-and-dungeon-map-editor) for offsets, compatibility caveats and usage.
