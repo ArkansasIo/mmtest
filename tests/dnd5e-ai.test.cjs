@@ -74,6 +74,25 @@ test('rest, death saves, conditions and spell slots mutate actor state', () => {
   assert.equal(long.hitDice.spent, 0);
 });
 
+test('character creation, leveling and initiative combat action economy work', () => {
+  const r = rules();
+  const hero = r.createCharacter({ name: 'Test Hero', classId: 'fighter', abilities: { str: 16, con: 14, dex: 12 } });
+  assert.equal(hero.level, 1);
+  assert.equal(hero.hp, hero.maxHp);
+  const gained = r.levelUp(hero);
+  assert.equal(gained.level, 2);
+  assert.ok(hero.maxHp > 10);
+  const foe = { id: 'foe', hp: 12, maxHp: 12, level: 1, speed: 30, abilities: { dex: 10 } };
+  const battle = new r.CombatEncounter([hero, foe], { rng: () => 0.5 });
+  assert.ok(battle.start());
+  assert.ok(battle.current);
+  assert.equal(battle.spend('action'), true);
+  assert.equal(battle.spend('action'), false);
+  assert.ok(battle.endTurn());
+  assert.equal(battle.round, 1);
+  assert.equal(battle.finish().rounds, 1);
+});
+
 test('agent and DragonWarriorJS adapter load in editor and script IDE', () => {
   assert.doesNotThrow(() => new Function(agentSource));
   assert.doesNotThrow(() => new Function(adapterSource));
