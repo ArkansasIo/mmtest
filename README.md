@@ -64,6 +64,16 @@ See [Editor Guide](docs/EDITOR_GUIDE.md) for usage and current limitations.
 4. Validation and conversion tests.
 5. Unified editor launcher and build pipeline.
 
+## Dragon Warrior compatibility project
+
+A separate playable test project now lives at [projects/dragon-warrior-compatibility-lab](projects/dragon-warrior-compatibility-lab/README.md). It includes its own project manifest, source code, three sample maps, character/item/spell/monster/shop/dialogue/encounter data, an original-art asset manifest, and an in-project engine smoke-test runner. GitHub Pages publishes it at [Dragon Warrior Compatibility Lab](https://arkansasio.github.io/mmtest/projects/dragon-warrior-compatibility-lab/).
+
+The project validates shared runtime features against Dragon Warrior-style game workflows: tilemaps, collision, map objects, NPC conversations, chests, enemy territories, shops, encounters, input, animation, rendering, environment events, scripting and the D&D 5e rules module. It is an original compatibility fixture, not a redistribution of the upstream game.
+
+**Text & Dialogue Studio** is now a browser workspace porting the MIT DragonWarriorTextEditor feature groups: dialogue/NPC text, menus and commands, title screens, item/equipment/spell/monster messages, and ending/credits banks. It includes token preview, JSON import/export, and local persistence. It does not write to NES ROMs.
+
+The DragonWarriorJS importer accepts a selected local checkout folder and stores authorized image files as binary Blobs in IndexedDB; recognized Tiled JSON maps preserve tile, collision, object/warp/NPC and enemy-territory layers. The upstream game repository currently has no root license declaration, so its sprites, maps, music and source remain outside this repository pending permission.
+
 ## Expanded editor workbench
 
 The IDE now includes page-based workspaces for world maps, towns/dungeons, UI layouts, game databases, items/equipment, spells, monsters/zones, shops/chests, dialogue, quests, battle events, animation, audio, and build/export. Additional Project, Create, Game Data, Editors, Tools, Window, Build, and Help menus expose these tools. Workbench records are stored in browser local storage and can be exported as JSON. See [Workbench Guide](docs/WORKBENCH_GUIDE.md) for scope and limitations.
