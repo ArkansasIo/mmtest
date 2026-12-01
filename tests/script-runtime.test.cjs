@@ -74,7 +74,7 @@ test('exposes engine API and script component lifecycle callbacks', () => {
   component.update(1 / 60);
   assert.deepEqual(spawned, [['Player', 10, 20]]);
   assert.equal(component.interpreter.engineFacade.delta, 1 / 60);
-  assert.deepEqual(Array.from(component.interpreter.output), ['started', 'true']);
+  assert.deepEqual(Array.from(component.interpreter.output), ['started', '42', 'true']);
   assert.ok(w.DWEngine.ScriptComponent);
 });
 test('rejects unknown globals, arbitrary properties and runaway loops', () => {
