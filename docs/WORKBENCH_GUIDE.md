@@ -19,3 +19,12 @@ Workbench data is stored in browser localStorage under `dw-workbench-data-v1`, s
 
 ## Current scope and limitations
 This is a browser-based authoring workbench foundation. The map painter and record editors store project data locally and export JSON. They are not yet wired to native formats for each upstream editor, and the Build page performs basic validation rather than compiling a complete game. Native desktop/mobile builds, controller mapping, audio playback, animation playback, and full runtime game-data adapters remain future integration work.
+
+
+## Canonical game-data integration
+
+The **Data Bridge** workspace imports JSON files from editor exports and normalizes common field and collection names into the engine's canonical v1 database: items, spells, monsters, monster zones, shops, treasure chests, dialogue and maps. It supports common aliases such as `equipment`, `magic`, `monsterStats`, `monsterGroups`, `treasureChests`, `texts`, and `towns`. Imported data is saved in browser storage under `dw-canonical-game-database-v1`.
+
+The runtime exposes `DWEngine.getGameDatabase()` and `DWEngine.importGameDatabase(json)` for retrieving or importing the normalized database. Use **Data Bridge → Export Canonical Database** to download a normalized JSON file for a game build. The bridge is an adapter foundation: source-specific binary formats, project files, and any undocumented schemas still require inspection of the actual upstream repositories before direct native-format adapters can be written.
+
+The upstream source import workflow is configured but its source snapshots are not yet present in this repository. Run **Actions → Import upstream source repositories → Run workflow** to import the nine MIT-licensed editor repositories. DragonWarriorJS remains a submodule reference until its redistribution license is confirmed.
