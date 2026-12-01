@@ -13,6 +13,25 @@ const window = { DWEngine: {} };
 vm.runInNewContext(source, { window, localStorage, document: {} });
 const bridge = window.DWDataBridge;
 
+test('exposes all imported editor sources in the Upstream Tools workspace', () => {
+  const workbench = fs.readFileSync('editor/workbench.js', 'utf8');
+  const repositories = [
+    'DragonWarriorTownAndDungeonEditor',
+    'DragonWarriorEquipmentAndMagicDataEditor',
+    'DragonWarriorTextEditor',
+    'DragonWarriorShopEditor',
+    'DragonWarriorTreasureChestEditor',
+    'DragonWarriorMonsterZoneEditor',
+    'DragonWarriorMonsterStatEditor',
+    'DragonWarriorNameStatCalculator',
+    'DragonWarriorIINameCompanionCalculator'
+  ];
+  assert.ok(workbench.includes("'Upstream Tools'"));
+  for (const repository of repositories) assert.ok(workbench.includes(repository), repository);
+  assert.ok(workbench.includes('Windows Forms/.NET desktop applications'));
+  assert.ok(workbench.includes('pending license confirmation'));
+});
+
 test('imports common Dragon Warrior editor JSON keys into canonical collections', () => {
   const result = bridge.importObject({
     equipment: [{ id: 'bronze-sword', name: 'Bronze Sword', type: 'weapon', price: 120, attack: 8 }],
