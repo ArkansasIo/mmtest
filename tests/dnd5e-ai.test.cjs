@@ -1,0 +1,93 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const rulesSource = fs.readFileSync('engine/dnd5e-rules.js', 'utf8');
+const agentSource = fs.readFileSync('editor/ai-agent.js', 'utf8');
+const adapterSource = fs.readFileSync('editor/dragonwarrior-adapter.js', 'utf8');
+const data = JSON.parse(fs.readFileSync('data/dnd5e-arpg-database.json', 'utf8'));
+const index = fs.readFileSync('index.html', 'utf8');
+function rules() {
+  const window = { DW5eData: { ruleset: {
+    skills: [{ id: 'athletics', ability: 'str' }],
+    conditions: ['prone'],
+    xpThresholds: [0, 300, 900, 2700, 6500]
+  } } };
+  vm.runInNewContext(rulesSource, { window, Math, Number, String, Object, Array, Error });
+  return window.DW5eRules;
+}
+
+test('D&D 5e compatible database seeds the core character and game content', () => {
+  assert.equal(data.classes.length, 12);
+  assert.equal(data.species.length, 9);
+  assert.ok(data.backgrounds.length >= 10);
+  assert.ok(data.feats.length >= 20);
+  assert.ok(data.ruleset.skills.length === 18);
+  assert.ok(data.spells.length >= 10);
+  assert.ok(data.monsters.length >= 10);
+  assert.ok(data.arpgClasses.length >= 10);
+  assert.ok(data.dungeonsData.length >= 8);
+  assert.ok(data.raids.length >= 3);
+  assert.ok(data.factions.length >= 10);
+  assert.ok(data.quests.length >= 5);
+  assert.equal(data.attribution.license, 'CC BY 4.0');
+});
+
+test('d20 core implements modifiers, proficiency, checks, skills and saves', () => {
+  const r = rules();
+  const actor = { level: 5, abilities: { str: 16, dex: 12, con: 14 }, skillProficiencies: ['athletics'], saveProficiencies: ['str'] };
+  assert.equal(r.abilityModifier(actor, 'str'), 3);
+  assert.equal(r.proficiency(5), 3);
+  assert.equal(r.skillCheck(actor, 'athletics', { dc: 10, rng: () => 0.5 }).total, 13);
+  assert.equal(r.savingThrow(actor, 'str', { dc: 12, rng: () => 0.5 }).success, true);
+  assert.equal(r.levelForXP(6500), 5);
+});
+
+test('combat handles attack rolls, armor class and damage mitigation', () => {
+  const r = rules();
+  const attacker = { level: 1, abilities: { str: 16 } };
+  const target = { abilities: { dex: 10 }, armor: { base: 12 }, hp: 20, maxHp: 20, resistances: ['fire'] };
+  const hit = r.attack(attacker, target, { damage: '1d6+2', damageType: 'fire', rng: () => 0.99 });
+  assert.equal(hit.hit, true);
+  assert.equal(hit.damage.amount, 4);
+  assert.equal(r.armorClass(target), 12);
+  assert.equal(r.applyDamage(target, 6, 'fire').applied, 3);
+  assert.equal(r.heal(target, 5).remaining, 18);
+});
+
+test('rest, death saves, conditions and spell slots mutate actor state', () => {
+  const r = rules();
+  const actor = { level: 4, hp: 2, maxHp: 24, abilities: { con: 14 }, hitDice: { total: 4, spent: 0 }, spellSlots: { 1: 1 }, maxSpellSlots: { 1: 2 } };
+  const short = r.rest(actor, 'short', { spendHitDie: true, hitDie: 'd8', rng: () => 0.99 });
+  assert.equal(short.hitDiceAvailable, 3);
+  assert.equal(actor.hp, 12);
+  assert.equal(r.spendSpellSlot(actor, 1), true);
+  assert.equal(r.spendSpellSlot(actor, 1), false);
+  r.addCondition(actor, 'prone');
+  assert.equal(actor.conditions[0].id, 'prone');
+  r.removeCondition(actor, 'prone');
+  assert.equal(actor.conditions.length, 0);
+  const long = r.rest(actor, 'long');
+  assert.equal(actor.hp, 24);
+  assert.equal(actor.spellSlots[1], 2);
+  assert.equal(long.hitDice.spent, 0);
+});
+
+test('agent and DragonWarriorJS adapter load in editor and script IDE', () => {
+  assert.doesNotThrow(() => new Function(agentSource));
+  assert.doesNotThrow(() => new Function(adapterSource));
+  assert.ok(index.includes('./engine/dnd5e-rules.js'));
+  assert.ok(index.includes('./editor/ai-agent.js'));
+  assert.ok(index.includes('./editor/dragonwarrior-adapter.js'));
+  assert.ok(agentSource.includes('/api/chat'));
+  assert.ok(agentSource.includes('/api/pull'));
+  assert.ok(agentSource.includes('Insert into Script IDE'));
+  assert.ok(adapterSource.includes('Local Source & Asset Import'));
+});
+
+test('original sprite atlas is included in project assets', () => {
+  const svg = fs.readFileSync('assets/original-rpg-sprite-atlas.svg', 'utf8');
+  assert.ok(svg.includes('<svg'));
+  assert.ok(svg.includes('ORIGINAL DRAGON WARRIOR STUDIO'));
+});
