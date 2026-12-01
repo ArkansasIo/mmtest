@@ -32,7 +32,7 @@ $$('[data-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();const w=b.parentE
 document.addEventListener('click',()=>$$('.menu-wrap').forEach(x=>x.classList.remove('open')));
 $$('[data-action]').forEach(b=>b.addEventListener('click',()=>action(b.dataset.action)));
 $$('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
-$('$$[data-panel]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.panel;const el=$('#'+p+'-panel');if(el)el.classList.toggle('hidden');else if(p==='timeline')$('#timeline-panel').classList.toggle('hidden');else if(p==='assets'||p==='tiles'||p==='console'){$('[data-dock='+p+']').click()}}));
+$('[data-panel]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.panel;const el=$('#'+p+'-panel');if(el)el.classList.toggle('hidden');else if(p==='timeline')$('#timeline-panel').classList.toggle('hidden');else if(p==='assets'||p==='tiles'||p==='console'){$('[data-dock='+p+']').click()}}));
 $$('[data-dock]').forEach(b=>b.onclick=()=>{$$('[data-dock]').forEach(x=>x.classList.toggle('active',x===b));$$('.dock-content').forEach(x=>x.classList.add('hidden'));$('#dock-'+b.dataset.dock).classList.remove('hidden')});
 $$('[data-view]').forEach(b=>b.onclick=()=>{state.view=b.dataset.view;$$('[data-view]').forEach(x=>x.classList.toggle('active',x===b));$('#view-hint').textContent=state.view==='game'?'Game Preview · Runtime':'2D Scene View · Orthographic';$('#canvas-overlay').textContent=state.view==='game'?'GAME PREVIEW':'SCENE VIEW'});
 canvas.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*canvas.width/r.width),y=Math.floor((e.clientY-r.top)*canvas.height/r.height);$('#cursor-pos').textContent='X: '+x+' · Y: '+y});
