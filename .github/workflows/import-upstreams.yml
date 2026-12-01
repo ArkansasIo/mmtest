@@ -30,6 +30,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Validate importer shell syntax
+        run: bash -n tools/import_upstreams.sh
       - name: Clone and vendor licensed editor sources
         run: bash tools/import_upstreams.sh
       - name: Commit source snapshots
