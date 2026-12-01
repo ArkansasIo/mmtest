@@ -39,3 +39,19 @@ The **NES Map Editor** workspace ports the map-data portion of the imported Town
 Load a compatible `.nes` ROM to read the selected region, paint cells, then export a patched ROM copy. The original selected file is never modified. You can also edit a blank map, save it in browser storage, and import/export standalone `dw-nes-map-v1` JSON files.
 
 **Compatibility and safety:** the adapter uses the byte offsets in the imported C# backend, which accesses the selected file directly. Confirm the ROM revision before using ROM import/export and keep a backup. The upstream source contains two inconsistencies that the browser adapter avoids: the Sunlight Shrine getter reads at 0xD34 while its setter writes at 0xD35 (the adapter uses the read offset 0xD34), and Rock Mountain Cave B2 is documented as 14 × 12 but its getter reads 0x62 bytes; the adapter uses the documented 14 × 12 dimensions (0x54 bytes). This is a map-data port, not a full ROM compatibility guarantee.
+
+
+## ARPG editor suite
+
+Use the **ARPG** menu to open a system directly, or **ARPG Editors** to open its dedicated editor. The suite's in-page submenu groups tools by discipline:
+
+- **Characters:** Classes & Jobs, Races & Species, Attributes & Resources, Talent Trees.
+- **Combat:** Skills & Abilities, Combat & Damage, Enemies & Bosses, PvP & Competitive.
+- **Items:** Equipment & Affixes, Loot Tables & Rewards, Inventory & Storage.
+- **World:** Quests & Campaign, Dungeons & Trials, Raids & World Bosses, World Regions & Maps, Factions & Reputation.
+- **Economy:** Crafting & Professions, Economy & Vendors.
+- **Presentation:** ARPG HUD & Menus.
+
+Each system has schema-specific fields and supports create, edit, delete, filter, JSON import, and JSON export. **Export All ARPG** downloads the complete ARPG authoring database. The suite stores its records in browser localStorage under `dw-arpg-suite-v1`, separately from the existing scene project and workbench databases. **Validate ARPG Data** checks missing names/IDs and duplicate IDs across all systems.
+
+These workspaces establish the ARPG content-authoring layer. They do not claim that every field or mechanic is already consumed by the 2D runtime, that combat simulations are complete, or that a production game build is generated. Runtime adapters, encounter execution, balance simulation, and native platform packaging require further implementation.
