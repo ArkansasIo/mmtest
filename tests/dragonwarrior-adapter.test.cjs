@@ -10,7 +10,8 @@ function harness(){
  class AssetStore{async loadImage(id,src){loaded.push({id,src});return {id,src}}}
  const localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v))};
  class FileReader{readAsDataURL(file){this.result='data:'+file.type+';base64,QUJD';this.onload()}}
- class CustomEvent{constructor(type){this.type=type}}\n const window={dispatchEvent(){},DWEngine:{TileMap,AssetStore},DWDataBridge:{data:{},load(){return this.data},save(v){this.data=v}}};
+ class CustomEvent{constructor(type){this.type=type}}
+ const window={dispatchEvent(){},DWEngine:{TileMap,AssetStore},DWDataBridge:{data:{},load(){return this.data},save(v){this.data=v}}};
  const sandbox={window,CustomEvent,document:{querySelector:()=>null},localStorage,FileReader,console,Date,Math,Promise,Array,Object,String,Number,Error};
  vm.runInNewContext(source,sandbox);
  return {adapter:window.DWDragonWarriorAdapter,window,store,loaded};
