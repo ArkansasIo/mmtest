@@ -1,0 +1,28 @@
+{
+  "spells": [
+    {
+      "id": "spark",
+      "name": "Spark",
+      "mpCost": 2,
+      "target": "enemy",
+      "effect": "damage",
+      "power": 8
+    },
+    {
+      "id": "mend",
+      "name": "Mend",
+      "mpCost": 3,
+      "target": "ally",
+      "effect": "heal",
+      "power": 12
+    },
+    {
+      "id": "ward",
+      "name": "Ward",
+      "mpCost": 2,
+      "target": "self",
+      "effect": "utility",
+      "power": 0
+    }
+  ]
+}
