@@ -47,7 +47,7 @@ function importObject(input){
  return {database:out,report};
 }
 function validate(db){
- const errors=[];for(const k of Object.keys(base()).filter(k=>k!=='version')){const seen=new Set();(db[k]||[]).forEach(r=>{if(!r.id)errors.push(k+' record is missing id');else if(seen.has(r.id))errors.push(k+' contains duplicate id '+r.id);seen.add(r.id)})}
+ const errors=[];for(const k of Object.keys(base()).filter(k=>k!=='version')){const seen=new Set();(db[k]||[]).forEach(r=>{const key=k==='dialogues'?r.npcId:r.id;if(!key)errors.push(k+' record is missing '+(k==='dialogues'?'npcId':'id'));else if(seen.has(key))errors.push(k+' contains duplicate identifier '+key);seen.add(key)})}
  const items=new Set((db.items||[]).map(x=>x.id)),maps=new Set((db.maps||[]).map(x=>x.id)),monsters=new Set((db.monsters||[]).map(x=>x.id));
  (db.monsters||[]).forEach(m=>{if(m.hp<1)errors.push('Monster '+m.id+' must have positive HP')});
  (db.monsterZones||[]).forEach(z=>{if(!maps.has(z.mapId))errors.push('Zone '+z.id+' references missing map '+z.mapId);z.encounters.forEach(e=>{if(!monsters.has(e.monsterId))errors.push('Zone '+z.id+' references missing monster '+e.monsterId)})});
