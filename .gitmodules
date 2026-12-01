@@ -1,0 +1,3 @@
+[submodule "upstream/DragonWarriorJS"]
+	path = upstream/DragonWarriorJS
+	url = https://github.com/bobbylight/DragonWarriorJS.git
