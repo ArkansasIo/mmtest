@@ -16,7 +16,7 @@ test('registers all 28 original town and dungeon map regions',()=>{
 });
 
 test('decodes and encodes two 4-bit tile IDs per byte, high nibble first',()=>{
- const map=adapter.getMap('tantegel-throne-room');
+ const map={width:3,height:2};
  const bytes=Uint8Array.from([0x12,0x3f,0xa0]);
  const tiles=adapter.decode(bytes,map);
  assert.deepEqual(Array.from(tiles.slice(0,6)),[1,2,3,15,10,0]);
