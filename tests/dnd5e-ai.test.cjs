@@ -12,7 +12,9 @@ function rules() {
   const window = { DW5eData: { ruleset: {
     skills: [{ id: 'athletics', ability: 'str' }],
     conditions: ['prone'],
-    xpThresholds: [0, 300, 900, 2700, 6500],\n    spellcastingClasses: { fullCaster: ['wizard'], halfCaster: ['paladin'], pactMagic: ['warlock'] },\n    spellSlotProgression: { fullCaster: [[2],[3],[4,2]], halfCaster: [[0],[2],[3]], pactMagic: [[1],[2],[2]] }
+    xpThresholds: [0, 300, 900, 2700, 6500],
+    spellcastingClasses: { fullCaster: ['wizard'], halfCaster: ['paladin'], pactMagic: ['warlock'] },
+    spellSlotProgression: { fullCaster: [[2],[3],[4,2]], halfCaster: [[0],[2],[3]], pactMagic: [[1],[2],[2]] }
   } } };
   vm.runInNewContext(rulesSource, { window, Math, Number, String, Object, Array, Error });
   return window.DW5eRules;
