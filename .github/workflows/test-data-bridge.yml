@@ -4,6 +4,8 @@ on:
     paths:
       - "editor/data-bridge.js"
       - "editor/workbench.js"
+      - "editor/nes-map-adapter.js"
+      - "tests/nes-map-adapter.test.cjs"
       - "tests/data-bridge.test.cjs"
       - ".github/workflows/test-data-bridge.yml"
   pull_request:
@@ -22,4 +24,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/data-bridge.test.cjs
+      - run: node --test tests/*.test.cjs
