@@ -67,10 +67,10 @@ test('exposes engine API and script component lifecycle callbacks', () => {
   const w = loadRuntime();
   const spawned = [];
   const component = new w.DWScript.ScriptComponent(`
-    function onStart() { Engine.spawn("Player", 10, 20); print("started"); }
+    function onStart() { Engine.spawn("Player", 10, 20); print("started"); print(Engine.time); }
     function onUpdate(dt) { print(dt > 0); }
-  `, {spawn: (...args) => spawned.push(args), time: 0});
-  assert.deepEqual(Array.from(component.start()), ['started']);
+  `, {spawn: (...args) => spawned.push(args), time: () => 42});
+  assert.deepEqual(Array.from(component.start()), ['started', '42']);
   component.update(1 / 60);
   assert.deepEqual(spawned, [['Player', 10, 20]]);
   assert.equal(component.interpreter.engineFacade.delta, 1 / 60);
