@@ -76,3 +76,8 @@ Open **Data Bridge** in the editor to import common JSON exports from the Dragon
 ### NES Map Editor
 
 The browser workbench includes a native map editor port for the 28 map regions described by the imported Dragon Warrior Town & Dungeon Editor. It supports 4-bit tile painting, compatible ROM region import, safe copy-based ROM patch export, and standalone map JSON. See [the workbench guide](docs/WORKBENCH_GUIDE.md#nes-town-and-dungeon-map-editor) for offsets, compatibility caveats and usage.
+
+
+## ARPG editor suite
+
+The browser IDE now includes dedicated ARPG authoring workspaces under the **ARPG** and **ARPG Editors** menus. The suite covers classes/jobs, races/species, attributes/resources, talent trees, skills/abilities, combat and damage, enemies/bosses, PvP, equipment/affixes, loot tables, inventory/storage, quests/campaign, dungeons/trials, raids/world bosses, world regions, factions/reputation, crafting/professions, economy/vendors, and HUD/menu layouts. Each workspace provides record creation, editing, deletion, filtering, local persistence, JSON import/export, and shared identifier validation. These are data-authoring tools; full runtime execution of every authored mechanic remains a separate integration task. See [ARPG editor guide](docs/WORKBENCH_GUIDE.md#arpg-editor-suite).
