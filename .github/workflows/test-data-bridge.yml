@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - "editor/data-bridge.js"
+      - "engine/script-runtime.js"
+      - "editor/script-ide.js"
+      - "tests/script-runtime.test.cjs"
       - "editor/workbench.js"
       - "editor/arpg-suite.js"
       - "tests/arpg-suite.test.cjs"
