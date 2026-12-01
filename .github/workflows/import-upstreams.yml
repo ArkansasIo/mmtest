@@ -1,4 +1,5 @@
 name: Import upstream source repositories
+# Also runs automatically when the importer changes on main.
 
 on:
   workflow_dispatch:
