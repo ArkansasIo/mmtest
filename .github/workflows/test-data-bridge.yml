@@ -16,6 +16,9 @@ on:
   pull_request:
     paths:
       - "editor/data-bridge.js"
+      - "engine/script-runtime.js"
+      - "editor/script-ide.js"
+      - "tests/script-runtime.test.cjs"
       - "editor/arpg-suite.js"
       - "tests/arpg-suite.test.cjs"
       - "tests/data-bridge.test.cjs"
