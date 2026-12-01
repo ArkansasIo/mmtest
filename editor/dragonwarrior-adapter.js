@@ -27,7 +27,7 @@ function detect(file,obj){
  if(n.includes('shop'))return {kind:'shops',value:Array.isArray(obj)?obj:(obj.shops||Object.values(obj))};
  if(n.includes('text')||n.includes('dialog'))return {kind:'dialogues',value:Array.isArray(obj)?obj:(obj.dialogues||obj.text||Object.values(obj))};
  if(n.includes('enemyatlas')||n.includes('tileset')||n.includes('atlas'))return {kind:'assetMetadata',value:obj};
- if(n.includes('enemy')||n.includes('monster'))return {kind:'monsters',value:Array.isArray(obj)?obj:(obj.enemies||obj.monsters||Object.values(obj))};
+ if(n.includes('enemy')||n.includes('enemi')||n.includes('monster'))return {kind:'monsters',value:Array.isArray(obj)?obj:(obj.enemies||obj.monsters||Object.values(obj))};
  return {kind:'unknown',value:obj};
 }
 function loadAssets(){return read(catalogKey,[])}
