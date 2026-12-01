@@ -56,6 +56,15 @@ function validate(db){
 }
 function syncWorkbench(w){
  const normalized=importObject({items:arr(w.items||w.equipment),spells:arr(w.spells),monsters:arr(w.monsters),monsterZones:arr(w.zones||w.monsterZones),shops:arr(w.shops),chests:arr(w.chests),dialogues:arr(w.dialogue||w.dialogues),maps:arr(w.maps)}).database;
+ // Preserve the built-in 16x10 terrain painter as canonical map data instead of
+ // silently dropping its tile indices during runtime synchronization.
+ if(Array.isArray(w.map)&&w.map.length){
+  const tiles=w.map.slice(0,160).map(v=>Math.max(0,Math.min(7,num(v,0))));
+  while(tiles.length<160)tiles.push(0);
+  const existing=normalized.maps.find(m=>m.id==='workbench-overworld');
+  const editorMap={id:'workbench-overworld',name:'Workbench Overworld',kind:'overworld',tiledJsonPath:'',warps:[],tilemap:{width:16,height:10,tileSize:32,layerName:'Terrain',data:tiles,terrain:['Grass','Dirt','Water','Stone','Sand','Forest','Wall','Lava']}};
+  if(existing)Object.assign(existing,editorMap);else normalized.maps.push(editorMap);
+ }
  localStorage.setItem(STORAGE,JSON.stringify(normalized));if(window.DWEngine)window.DWEngine.gameDatabase=normalized;return normalized;
 }
 function download(db){const errors=validate(db);if(errors.length)throw Error(errors.join('\n'));const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='dragon-warrior-game-database.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
