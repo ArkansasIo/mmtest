@@ -3,7 +3,7 @@
 ## Workspace pages
 The editor adds a page bar below the main menus. The Scene page returns to the original 2D scene editor. Other pages open focused workspaces:
 
-- Welcome: launchpad for editor workspaces.
+- Welcome: launchpad for editor workspaces.\n- Upstream Tools: browse the nine imported source snapshots and review their platform/integration status.
 - World Map and Town & Dungeon: 16 × 10 terrain painting workspace.
 - UI Layout: create and edit HUD/menu/dialogue layout elements.
 - Database: structured record browser.
@@ -29,4 +29,4 @@ The 16 × 10 terrain painter is also synchronized into the canonical database as
 
 The runtime exposes `DWEngine.getGameDatabase()` and `DWEngine.importGameDatabase(json)` for retrieving or importing the normalized database. Use **Data Bridge → Export Canonical Database** to download a normalized JSON file for a game build. The bridge is an adapter foundation: source-specific binary formats, project files, and any undocumented schemas still require inspection of the actual upstream repositories before direct native-format adapters can be written.
 
-The upstream source import workflow is configured but its source snapshots are not yet present in this repository. Run **Actions → Import upstream source repositories → Run workflow** to import the nine MIT-licensed editor repositories. DragonWarriorJS remains a submodule reference until its redistribution license is confirmed.
+Nine MIT-licensed editor/calculator source snapshots are now present under `upstream/`, with their original LICENSE files preserved. Open **Upstream Tools** in the workbench to browse each source repository. These projects are mostly legacy C#/.NET desktop applications; the hub links to the preserved sources but does not pretend they are already ported into browser-native editors. The Town & Dungeon and Equipment/Monster Stats backends include ROM-offset file readers/writers, so their native binary formats must be adapted and tested separately. DragonWarriorJS remains a submodule reference until its redistribution license is confirmed.
