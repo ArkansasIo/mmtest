@@ -9,14 +9,14 @@ const aliases={
  chests:['chests','treasureChests','treasureChestData','treasures'],
  dialogues:['dialogues','dialogue','texts','textData','messages','npcText'],
  maps:['maps','towns','dungeons','mapData','townData','dungeonData'],
- classes:['classes','characterClasses'],species:['species','races'],backgrounds:['backgrounds'],feats:['feats'],conditions:['conditions'],equipment:['equipmentData','equipmentRecords'],skills:['skills'],arpgClasses:['arpgClasses','jobs'],currencies:['currencies'],professions:['professions'],talentTrees:['talentTrees','talents'],worldRegions:['worldRegions','regions'],dungeonsData:['dungeonsData'],raids:['raids'],factions:['factions'],quests:['quests'],attributes:['attributes']
+ classes:['classes','characterClasses'],species:['species','races'],backgrounds:['backgrounds'],feats:['feats'],conditions:['conditions'],equipment:['equipmentData','equipmentRecords'],skills:['skills'],arpgClasses:['arpgClasses','jobs'],currencies:['currencies'],professions:['professions'],talentTrees:['talentTrees','talents'],worldRegions:['worldRegions','regions'],dungeonsData:['dungeonsData'],raids:['raids'],factions:['factions'],quests:['quests'],attributes:['attributes'],npcs:['npcs','characters'],lootTables:['lootTables','loot'],craftingRecipes:['craftingRecipes','recipes'],achievements:['achievements']
 };
 const arr=x=>Array.isArray(x)?x:(x&&typeof x==='object'?Object.values(x):[]);
 const pick=(o,names,fallback)=>{for(const n of names)if(o&&o[n]!==undefined&&o[n]!==null)return o[n];return fallback};
 const num=(v,d=0)=>{const n=Number(v);return Number.isFinite(n)?n:d};
 const id=(o,i,p)=>String(pick(o,['id','ID','key','name','Name'],p+'-'+(i+1))).trim().replace(/\s+/g,'-');
 const name=(o,i,p)=>String(pick(o,['name','Name','title','Title','label','text'],p+' '+(i+1)));
-const base=()=>({version:2,items:[],spells:[],monsters:[],monsterZones:[],shops:[],chests:[],dialogues:[],maps:[],classes:[],species:[],backgrounds:[],feats:[],conditions:[],equipment:[],skills:[],arpgClasses:[],currencies:[],professions:[],talentTrees:[],worldRegions:[],dungeonsData:[],raids:[],factions:[],quests:[],attributes:[]});
+const base=()=>({version:2,items:[],spells:[],monsters:[],monsterZones:[],shops:[],chests:[],dialogues:[],maps:[],classes:[],species:[],backgrounds:[],feats:[],conditions:[],equipment:[],skills:[],arpgClasses:[],currencies:[],professions:[],talentTrees:[],worldRegions:[],dungeonsData:[],raids:[],factions:[],quests:[],attributes:[],npcs:[],lootTables:[],craftingRecipes:[],achievements:[]});
 function mapRecord(kind,o,i){
  if(!o||typeof o!=='object')o={value:o};
  const rid=id(o,i,kind),n=name(o,i,kind);
@@ -40,7 +40,7 @@ function importObject(input){
   const values=arr(found);out[kind]=values.map((v,i)=>mapRecord(kind,v,i));report.imported.push(kind+': '+values.length);
  }
  if(!report.imported.length)report.warnings.push('No recognized data arrays were found. Expected arrays such as items, spells, monsters, shops, chests, maps or dialogues.');
- out.ruleset=root.ruleset||{};out.systems=root.systems||{};out.attribution=root.attribution||{};out.worldRegions=arr(root.world?.regions||root.worldRegions);\n const mapIds=new Set(out.maps.map(x=>x.id));const itemIds=new Set(out.items.map(x=>x.id));const monsterIds=new Set(out.monsters.map(x=>x.id));
+ out.ruleset=root.ruleset||{};out.systems=root.systems||{};out.attribution=root.attribution||{};out.arpgProgression=root.arpgProgression||{};out.worldRegions=arr(root.world?.regions||root.worldRegions);\n const mapIds=new Set(out.maps.map(x=>x.id));const itemIds=new Set(out.items.map(x=>x.id));const monsterIds=new Set(out.monsters.map(x=>x.id));
  out.monsterZones.forEach(z=>{if(!mapIds.has(z.mapId))report.warnings.push('Monster zone '+z.id+' references map '+z.mapId+' that is not in this import.')});
  out.monsters.forEach(m=>{if(m.hp<1)report.warnings.push('Monster '+m.id+' has invalid HP; set to 1.');});
  out.shops.forEach(s=>s.inventory.forEach(x=>{if(!itemIds.has(x.itemId))report.warnings.push('Shop '+s.id+' references item '+x.itemId+' not included in this import.')}));
