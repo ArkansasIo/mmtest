@@ -42,9 +42,11 @@ test('validates canonical database IDs and cross references', () => {
 test('syncs workbench data for runtime consumption', () => {
   const database = bridge.syncWorkbench({
     equipment: [{ id: 'staff', name: 'Staff', kind: 'weapon', price: 10 }],
-    spells: [], monsters: [], zones: [], shops: [], chests: [], dialogue: [], maps: []
+    spells: [], monsters: [], zones: [], shops: [], chests: [], dialogue: [{ id: 'npc1', text: 'Welcome' }], maps: []
   });
   assert.equal(database.items[0].id, 'staff');
   assert.equal(bridge.load().items[0].id, 'staff');
   assert.equal(window.DWEngine.getGameDatabase().items[0].id, 'staff');
+  assert.equal(database.dialogues[0].npcId, 'npc1');
+  assert.deepEqual(Array.from(bridge.validate(database)), []);
 });
