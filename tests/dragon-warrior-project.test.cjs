@@ -74,3 +74,14 @@ test('Dragon Warrior text editor port exposes all source editor banks',()=>{
  for(const key of ['NPC Dialogue','Dialogue Editor 1','Dialogue Editor 9','Menus & Commands','Title Screens','Item Text','Equipment Text','Spell Text','Monster Messages','Ending & Credits','Control tokens'])assert.ok(source.includes(key),key+' missing');
  assert.ok(html.includes('./editor/dragonwarrior-text-editor.js'));
 });
+
+test('main editor exposes one-click loader for the compatibility project',()=>{
+ const editor=fs.readFileSync(path.join(__dirname,'..','editor','editor.js'),'utf8');
+ const loader=fs.readFileSync(path.join(__dirname,'..','editor','dragonwarrior-project-loader.js'),'utf8');
+ const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+ assert.ok(editor.includes('DWStudio.loadProject'));
+ assert.doesNotThrow(()=>new vm.Script(loader));
+ assert.ok(loader.includes('scenes/overworld.json'));
+ assert.ok(loader.includes('data/encounters.json'));
+ assert.ok(html.includes('./editor/dragonwarrior-project-loader.js'));
+});
