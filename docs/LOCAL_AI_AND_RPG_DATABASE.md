@@ -84,7 +84,7 @@ Open **DragonWarriorJS Import** in the editor and select JSON/image files from a
 - Tiled JSON maps (including maps whose filename is not descriptive), overworld/cave/castle map files.
 - `enemies.json`, `equipment.json`, territory/zone JSON.
 - `enemyAtlas.json`, tileset and atlas metadata.
-- User-selected image files, stored as browser-local IndexedDB blobs, previewed in the Asset Browser and assignable to scene sprites for Play mode.
+- User-selected image files, stored as browser-local data URLs (1.8 MB per-file limit), previewed in the Asset Browser and assignable to scene sprites for Play mode.
 
 The adapter imports selected files only. It does not download the upstream repository, extract proprietary assets, or grant redistribution rights. Check upstream rights before publishing any imported media.
 
