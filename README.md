@@ -37,6 +37,10 @@ The script clones missing projects and fetches updates for existing checkouts.
 - Integrate through adapters and shared data contracts; do not blindly overlay files with colliding names.
 - The import script prepares source checkouts. It does not claim the projects are already merged into one executable engine.
 
+## Import all source repositories
+
+The ten upstream repositories and their import/licensing rules are documented in [UPSTREAM_SOURCES.md](docs/UPSTREAM_SOURCES.md). Run `bash tools/import_upstreams.sh` locally, or use **Actions → Import upstream source repositories → Run workflow** to clone and refresh them automatically. Nine editor/calculator repositories have verified MIT LICENSE files and are vendored under `upstream/`. DragonWarriorJS is tracked as a submodule reference only until its redistribution rights are confirmed.
+
 ## 2D Studio IDE
 
 The repository root now contains a dependency-free browser editor. Open `index.html` locally or publish the repository root with GitHub Pages.
