@@ -1,0 +1,42 @@
+{
+  "party": [
+    {
+      "id": "hero",
+      "name": "Wayfarer",
+      "classId": "fighter",
+      "level": 1,
+      "hp": 22,
+      "maxHp": 22,
+      "mp": 4,
+      "maxMp": 4,
+      "attack": 5,
+      "defense": 3,
+      "x": 96,
+      "y": 96
+    },
+    {
+      "id": "sage",
+      "name": "Mira",
+      "classId": "cleric",
+      "level": 1,
+      "hp": 16,
+      "maxHp": 16,
+      "mp": 8,
+      "maxMp": 8,
+      "attack": 3,
+      "defense": 2
+    }
+  ],
+  "npcs": [
+    {
+      "id": "elder",
+      "name": "Village Elder",
+      "dialogueId": "elder-intro"
+    },
+    {
+      "id": "innkeeper",
+      "name": "Innkeeper",
+      "dialogueId": "innkeeper-greeting"
+    }
+  ]
+}
