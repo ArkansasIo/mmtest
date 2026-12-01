@@ -132,6 +132,33 @@ test('runtime draws original sprite images on scene entities', () => {
   assert.ok(fs.existsSync('assets/asset-manifest.json'));
 });
 
+test('editor exposes original sprite assets as selectable runtime sprites', () => {
+  const editor = fs.readFileSync('editor/editor.js', 'utf8');
+  assert.doesNotThrow(() => new Function(editor));
+  for (const name of ['hero.svg', 'slime.svg', 'drake.svg', 'chest.svg', 'tree.svg', 'house.svg', 'sword.svg', 'potion.svg']) {
+    assert.ok(editor.includes(name), 'missing built-in sprite ' + name);
+  }
+  assert.ok(editor.includes('spriteSrc'));
+  assert.ok(editor.includes('new Image()'));
+});
+
+test('canonical database loader seeds local storage with D&D and ARPG records', async () => {
+  const bridgeSource = fs.readFileSync('editor/data-bridge.js', 'utf8');
+  const seed = JSON.parse(fs.readFileSync('data/dnd5e-arpg-database.json', 'utf8'));
+  const storage = new Map();
+  const localStorage = { getItem: k => storage.get(k) || null, setItem: (k,v) => storage.set(k,String(v)) };
+  const window = { DWEngine: {}, dispatchEvent() {} };
+  const fetch = async () => ({ ok: true, json: async () => seed });
+  class CustomEvent { constructor(type, init) { this.type = type; this.detail = init?.detail; } }
+  vm.runInNewContext(bridgeSource, { window, localStorage, fetch, CustomEvent, console, JSON, Number, String, Object, Array, Error });
+  const db = await window.DWDataBridge.loadSeed();
+  assert.equal(db.classes.length, 12);
+  assert.equal(db.arpgClasses.length, 12);
+  assert.equal(db.raids.length, 3);
+  assert.ok(db.worldRegions.length >= 10);
+  assert.equal(window.DWEngine.gameDatabase.classes.length, 12);
+});
+
 test('original sprite atlas is included in project assets', () => {
   const svg = fs.readFileSync('assets/original-rpg-sprite-atlas.svg', 'utf8');
   assert.ok(svg.includes('<svg'));
