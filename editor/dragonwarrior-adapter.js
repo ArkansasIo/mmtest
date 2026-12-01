@@ -16,7 +16,8 @@ function normalizeMap(file,obj){
   if(layer.data.length!==lw*lh)throw Error('Layer "'+common.name+'" has '+layer.data.length+' cells; expected '+(lw*lh)+'.');
   return {...common,width:lw,height:lh,data:layer.data.map(v=>Number(v)||0)};
  });
- return {id:'dwjs-'+String(file).replace(/\.json$/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:obj.name||file,kind:/cave|dungeon/i.test(file)?'dungeon':'overworld',source:'DragonWarriorJS authorized local import',width,height,tileWidth:Number(obj.tilewidth||obj.tileSize||obj.tilewidth)||16,tileHeight:Number(obj.tileheight||obj.tileSize||obj.tileheight)||16,orientation:obj.orientation||'orthogonal',layers,tilesets:obj.tilesets||[],properties:obj.properties||[]};
+ const objects=layers.filter(x=>x.type==='objectgroup').flatMap(x=>x.objects||[]),collision=layers.find(x=>/collision/i.test(x.name)),territory=layers.find(x=>/enemy.?territory|monster.?zone/i.test(x.name));
+ return {id:'dwjs-'+String(file).replace(/\\.json$/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:obj.name||file,kind:/cave|dungeon/i.test(file)?'dungeon':'overworld',source:'DragonWarriorJS authorized local import',width,height,tileWidth:Number(obj.tilewidth||obj.tileSize)||16,tileHeight:Number(obj.tileheight||obj.tileSize)||16,orientation:obj.orientation||'orthogonal',layers,objects,collision:collision?.data||[],enemyTerritory:territory?.data||[],tilesets:obj.tilesets||[],properties:obj.properties||[]};
 }
 function detect(file,obj){
  const n=file.toLowerCase();
