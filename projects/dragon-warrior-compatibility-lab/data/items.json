@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "healing-herb",
+      "name": "Healing Herb",
+      "type": "consumable",
+      "price": 8,
+      "heal": 10,
+      "description": "Restores a small amount of HP."
+    },
+    {
+      "id": "bronze-sword",
+      "name": "Bronze Sword",
+      "type": "weapon",
+      "price": 60,
+      "attack": 4
+    },
+    {
+      "id": "oak-shield",
+      "name": "Oak Shield",
+      "type": "shield",
+      "price": 45,
+      "defense": 3
+    },
+    {
+      "id": "moon-key",
+      "name": "Moon Key",
+      "type": "key",
+      "price": 0
+    }
+  ]
+}
