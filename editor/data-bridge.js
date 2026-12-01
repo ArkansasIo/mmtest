@@ -40,7 +40,8 @@ function importObject(input){
   const values=arr(found);out[kind]=values.map((v,i)=>mapRecord(kind,v,i));report.imported.push(kind+': '+values.length);
  }
  if(!report.imported.length)report.warnings.push('No recognized data arrays were found. Expected arrays such as items, spells, monsters, shops, chests, maps or dialogues.');
- out.ruleset=root.ruleset||{};out.systems=root.systems||{};out.attribution=root.attribution||{};out.arpgProgression=root.arpgProgression||{};out.worldRegions=arr(root.world?.regions||root.worldRegions);\n const mapIds=new Set(out.maps.map(x=>x.id));const itemIds=new Set(out.items.map(x=>x.id));const monsterIds=new Set(out.monsters.map(x=>x.id));
+ out.ruleset=root.ruleset||{};out.systems=root.systems||{};out.attribution=root.attribution||{};out.arpgProgression=root.arpgProgression||{};out.worldRegions=arr(root.world?.regions||root.worldRegions);
+ const mapIds=new Set(out.maps.map(x=>x.id));const itemIds=new Set(out.items.map(x=>x.id));const monsterIds=new Set(out.monsters.map(x=>x.id));
  out.monsterZones.forEach(z=>{if(!mapIds.has(z.mapId))report.warnings.push('Monster zone '+z.id+' references map '+z.mapId+' that is not in this import.')});
  out.monsters.forEach(m=>{if(m.hp<1)report.warnings.push('Monster '+m.id+' has invalid HP; set to 1.');});
  out.shops.forEach(s=>s.inventory.forEach(x=>{if(!itemIds.has(x.itemId))report.warnings.push('Shop '+s.id+' references item '+x.itemId+' not included in this import.')}));
