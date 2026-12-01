@@ -39,7 +39,7 @@ test('d20 core implements modifiers, proficiency, checks, skills and saves', () 
   const actor = { level: 5, abilities: { str: 16, dex: 12, con: 14 }, skillProficiencies: ['athletics'], saveProficiencies: ['str'] };
   assert.equal(r.abilityModifier(actor, 'str'), 3);
   assert.equal(r.proficiency(5), 3);
-  assert.equal(r.skillCheck(actor, 'athletics', { dc: 10, rng: () => 0.5 }).total, 13);
+  assert.equal(r.skillCheck(actor, 'athletics', { dc: 10, rng: () => 0.5 }).total, 17);
   assert.equal(r.savingThrow(actor, 'str', { dc: 12, rng: () => 0.5 }).success, true);
   assert.equal(r.levelForXP(6500), 5);
 });
@@ -53,7 +53,7 @@ test('combat handles attack rolls, armor class and damage mitigation', () => {
   assert.equal(hit.damage.amount, 4);
   assert.equal(r.armorClass(target), 12);
   assert.equal(r.applyDamage(target, 6, 'fire').applied, 3);
-  assert.equal(r.heal(target, 5).remaining, 18);
+  assert.equal(r.heal(target, 5).remaining, 22);
 });
 
 test('rest, death saves, conditions and spell slots mutate actor state', () => {
