@@ -57,7 +57,7 @@ test('all shared 2D runtime subsystems execute in a headless compatibility smoke
 });
 test('DragonWarriorJS local importer recognizes Tiled layers and data file families',()=>{
  const source=fs.readFileSync(path.join(__dirname,'..','editor','dragonwarrior-adapter.js'),'utf8');
- const local={getItem:()=>null,setItem:()=>{}},window={};const sandbox={window,localStorage:local,document:{querySelector:()=>null},console,Date,Math,Promise,Error,Array,Object,String,Number,JSON,RegExp};
+ const local={getItem:()=>null,setItem:()=>{}},window={dispatchEvent(){}};class CustomEvent{constructor(type){this.type=type}}const sandbox={window,CustomEvent,localStorage:local,document:{querySelector:()=>null},console,Date,Math,Promise,Error,Array,Object,String,Number,JSON,RegExp};
  vm.runInNewContext(source,sandbox);
  const api=window.DWDragonWarriorAdapter;
  const tiled={name:'Greenfield',width:2,height:2,tilewidth:16,tileheight:16,layers:[{name:'tileLayer',type:'tilelayer',width:2,height:2,data:[1,2,3,4]},{name:'collisionLayer',type:'tilelayer',width:2,height:2,data:[0,1,0,0]},{name:'warpLayer',type:'objectgroup',objects:[{id:1,type:'warp',x:16,y:16,properties:[{name:'map',value:'town'}]}]},{name:'enemyTerritoryLayer',type:'tilelayer',width:2,height:2,data:[0,0,1,1]}]};
