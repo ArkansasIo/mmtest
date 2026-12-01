@@ -1,0 +1,42 @@
+name: Import upstream source repositories
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/import_upstreams.sh"
+      - ".github/workflows/import-upstreams.yml"
+  schedule:
+    - cron: "23 5 1 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-import-main
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out engine repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+      - name: Configure import bot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Clone and vendor licensed editor sources
+        run: bash tools/import_upstreams.sh
+      - name: Commit source snapshots
+        run: |
+          git add --all upstream .gitmodules docs/UPSTREAM_SOURCES.md
+          if git diff --cached --quiet; then
+            echo "All upstream source snapshots are already current."
+            exit 0
+          fi
+          git commit -m "Import and update Dragon Warrior upstream sources"
+          git push origin HEAD:main
