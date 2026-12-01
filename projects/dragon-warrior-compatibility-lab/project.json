@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "dragon-warrior-compatibility-lab",
+  "name": "Dragon Warrior Compatibility Lab",
+  "description": "A new original fantasy RPG project used to exercise Dragon Warrior Studio's editor, runtime, data bridge, scripting, maps, collision, animation, environment and asset pipeline.",
+  "engine": "Dragon Warrior Studio",
+  "engineVersion": "0.1",
+  "startupScene": "scenes/overworld.json",
+  "resolution": {
+    "width": 960,
+    "height": 640,
+    "tileSize": 32
+  },
+  "input": {
+    "up": [
+      "ArrowUp",
+      "w"
+    ],
+    "down": [
+      "ArrowDown",
+      "s"
+    ],
+    "left": [
+      "ArrowLeft",
+      "a"
+    ],
+    "right": [
+      "ArrowRight",
+      "d"
+    ],
+    "interact": [
+      "Enter",
+      "Space"
+    ]
+  },
+  "systems": [
+    "scene-graph",
+    "tilemaps",
+    "collision",
+    "camera",
+    "input",
+    "animation",
+    "environment",
+    "scripting",
+    "asset-store",
+    "renderer",
+    "engine-loop",
+    "data-bridge",
+    "rpg-text-editor"
+  ],
+  "sourceAttribution": {
+    "gameReference": "https://github.com/bobbylight/DragonWarriorJS",
+    "editorSuite": "https://github.com/sleepy9090",
+    "editorLicense": "MIT",
+    "gameLicense": "No repository license declaration found; no upstream game source or art is copied into this project.",
+    "assets": "Original Dragon Warrior Studio test assets only; import authorized external assets through the local importer."
+  }
+}
