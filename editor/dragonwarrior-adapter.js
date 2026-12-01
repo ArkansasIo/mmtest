@@ -17,7 +17,7 @@ function normalizeMap(file,obj){
   return {...common,width:lw,height:lh,data:layer.data.map(v=>Number(v)||0)};
  });
  const objects=layers.filter(x=>x.type==='objectgroup').flatMap(x=>x.objects||[]),collision=layers.find(x=>/collision/i.test(x.name)),territory=layers.find(x=>/enemy.?territory|monster.?zone/i.test(x.name));
- return {id:'dwjs-'+String(file).split('/').pop().split('.').slice(0,-1).join('.').toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:obj.name||file,kind:/cave|dungeon/i.test(file)?'dungeon':'overworld',source:'DragonWarriorJS authorized local import',width,height,tileWidth:Number(obj.tilewidth||obj.tileSize)||16,tileHeight:Number(obj.tileheight||obj.tileSize)||16,orientation:obj.orientation||'orthogonal',layers,objects,collision:collision?.data||[],enemyTerritory:territory?.data||[],tilesets:obj.tilesets||[],properties:obj.properties||[]};
+ return {id:'dwjs-'+String(file).split('/').pop().split('.').slice(0,-1).join('.').toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:obj.name||file,kind:/cave|dungeon|castle/i.test(file)?'dungeon':'overworld',source:'DragonWarriorJS authorized local import',width,height,tileWidth:Number(obj.tilewidth||obj.tileSize)||16,tileHeight:Number(obj.tileheight||obj.tileSize)||16,orientation:obj.orientation||'orthogonal',layers,objects,collision:collision?.data||[],enemyTerritory:territory?.data||[],tilesets:obj.tilesets||[],properties:obj.properties||[]};
 }
 function detect(file,obj){
  const n=file.toLowerCase();
