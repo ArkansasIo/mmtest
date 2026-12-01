@@ -18,7 +18,8 @@ licensed_repos=(
   "sleepy9090/DragonWarriorIINameCompanionCalculator"
 )
 game_repo="bobbylight/DragonWarriorJS"
-game_target="$DEST/DragonWarriorJS"
+game_path="upstream/DragonWarriorJS"
+game_target="$ROOT/$game_path"
 game_url="https://github.com/$game_repo.git"
 manifest="$ROOT/docs/UPSTREAM_SOURCES.md"
 
@@ -26,14 +27,14 @@ command -v git >/dev/null 2>&1 || { echo "Git is required." >&2; exit 1; }
 command -v rsync >/dev/null 2>&1 || { echo "rsync is required." >&2; exit 1; }
 
 echo "== DragonWarriorJS (submodule reference only) =="
-if [[ -f "$ROOT/.gitmodules" ]] && git -C "$ROOT" config -f .gitmodules --get "submodule.$game_target.url" >/dev/null 2>&1; then
-  git -C "$ROOT" submodule update --init --depth 1 -- "$game_target"
+if [[ -f "$ROOT/.gitmodules" ]] && git -C "$ROOT" config -f .gitmodules --get "submodule.$game_path.url" >/dev/null 2>&1; then
+  git -C "$ROOT" submodule update --init --depth 1 -- "$game_path"
 else
   if [[ -e "$game_target" ]]; then
     echo "Refusing to replace existing non-submodule path: $game_target" >&2
     exit 1
   fi
-  git -C "$ROOT" submodule add --depth 1 "$game_url" "$game_target"
+  git -C "$ROOT" submodule add --depth 1 "$game_url" "$game_path"
 fi
 git -C "$game_target" fetch --depth 1 origin
 git -C "$game_target" checkout --detach FETCH_HEAD
