@@ -3,7 +3,11 @@ on:
   push:
     paths:
       - "editor/data-bridge.js"
+      - "editor/arpg-suite.js"
+      - "tests/arpg-suite.test.cjs"
       - "editor/workbench.js"
+      - "editor/arpg-suite.js"
+      - "tests/arpg-suite.test.cjs"
       - "editor/nes-map-adapter.js"
       - "tests/nes-map-adapter.test.cjs"
       - "tests/data-bridge.test.cjs"
