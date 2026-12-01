@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - "tests/dnd5e-ai.test.cjs"
+      - "tests/dragonwarrior-adapter.test.cjs"
+      - "tests/dragon-warrior-project.test.cjs"
       - "assets/original-rpg-sprite-atlas.svg"
       - "data/dnd5e-arpg-database.json"
       - "editor/dragonwarrior-adapter.js"
@@ -36,6 +38,8 @@ on:
   pull_request:
     paths:
       - "tests/dnd5e-ai.test.cjs"
+      - "tests/dragonwarrior-adapter.test.cjs"
+      - "tests/dragon-warrior-project.test.cjs"
       - "assets/original-rpg-sprite-atlas.svg"
       - "data/dnd5e-arpg-database.json"
       - "editor/dragonwarrior-adapter.js"
