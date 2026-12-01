@@ -116,6 +116,22 @@ test('agent and DragonWarriorJS adapter load in editor and script IDE', () => {
   assert.ok(adapterSource.includes('Local Source & Asset Import'));
 });
 
+test('runtime draws original sprite images on scene entities', () => {
+  const runtimeSource = fs.readFileSync('engine/runtime.js', 'utf8');
+  const window = {};
+  vm.runInNewContext(runtimeSource, { window, console });
+  let draws = 0;
+  const ctx = { fillStyle: '', fillRect() {}, save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, drawImage() { draws++; } };
+  const canvas = { width: 320, height: 240, getContext: () => ctx };
+  const scene = new window.DWEngine.Scene2D('Sprite Test');
+  scene.add(new window.DWEngine.Entity2D({ id: 'hero', sprite: { complete: true, naturalWidth: 32 }, x: 0, y: 0 }));
+  new window.DWEngine.Renderer2D(canvas).drawScene(scene);
+  assert.equal(draws, 1);
+  assert.ok(fs.existsSync('assets/sprites/hero.svg'));
+  assert.ok(fs.existsSync('assets/sprites/slime.svg'));
+  assert.ok(fs.existsSync('assets/asset-manifest.json'));
+});
+
 test('original sprite atlas is included in project assets', () => {
   const svg = fs.readFileSync('assets/original-rpg-sprite-atlas.svg', 'utf8');
   assert.ok(svg.includes('<svg'));
