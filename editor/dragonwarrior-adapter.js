@@ -52,6 +52,7 @@ async function importFiles(files){
  }
  if(window.DWDataBridge?.save)window.DWDataBridge.save(db);else localStorage.setItem('dw-canonical-game-database-v1',JSON.stringify(db));
  if(window.DWEngine)window.DWEngine.gameDatabase=db;
+ window.dispatchEvent(new CustomEvent('dw-assets-updated'));
  return report;
 }
 function open(){
@@ -62,5 +63,5 @@ function open(){
  box.querySelector('#dwjs-close').onclick=()=>box.remove();box.querySelector('#dwjs-import').onclick=async()=>{const input=box.querySelector('#dwjs-files');if(!input.files.length)return;try{const r=await importFiles(input.files);box.querySelector('#dwjs-report').textContent=JSON.stringify(r,null,2);box.querySelector('#dwjs-maps').textContent=loadMaps().map(m=>m.name+' ('+m.width+'×'+m.height+')').join(' · ')}catch(e){box.querySelector('#dwjs-report').textContent='Import failed: '+e.message}};
 }
 const bar=document.querySelector('.menubar');if(bar){const b=document.createElement('button');b.className='menu-button';b.textContent='DragonWarriorJS Import';b.onclick=open;bar.append(b)}
-window.DWDragonWarriorAdapter={open,importFiles,assets:loadAssets,maps:loadMaps,getAsset,toTileMap,normalizeMap,detect};
+window.DWDragonWarriorAdapter={open,importFiles,assets:loadAssets,maps:loadMaps,getAsset,toTileMap,normalizeMap,detect};window.dispatchEvent(new CustomEvent('dw-assets-updated'));
 })();
