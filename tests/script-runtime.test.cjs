@@ -2,11 +2,13 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const engineSource = fs.readFileSync('engine/runtime.js', 'utf8');
 const runtimeSource = fs.readFileSync('engine/script-runtime.js', 'utf8');
 const ideSource = fs.readFileSync('editor/script-ide.js', 'utf8');
 const index = fs.readFileSync('index.html', 'utf8');
 function loadRuntime() {
-  const window = { DWEngine: {} };
+  const window = {};
+  vm.runInNewContext(engineSource, { window, console });
   vm.runInNewContext(runtimeSource, { window, console });
   return window;
 }
