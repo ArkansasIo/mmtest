@@ -30,3 +30,12 @@ The 16 × 10 terrain painter is also synchronized into the canonical database as
 The runtime exposes `DWEngine.getGameDatabase()` and `DWEngine.importGameDatabase(json)` for retrieving or importing the normalized database. Use **Data Bridge → Export Canonical Database** to download a normalized JSON file for a game build. The bridge is an adapter foundation: source-specific binary formats, project files, and any undocumented schemas still require inspection of the actual upstream repositories before direct native-format adapters can be written.
 
 Nine MIT-licensed editor/calculator source snapshots are now present under `upstream/`, with their original LICENSE files preserved. Open **Upstream Tools** in the workbench to browse each source repository. These projects are mostly legacy C#/.NET desktop applications; the hub links to the preserved sources but does not pretend they are already ported into browser-native editors. The Town & Dungeon and Equipment/Monster Stats backends include ROM-offset file readers/writers, so their native binary formats must be adapted and tested separately. DragonWarriorJS remains a submodule reference until its redistribution license is confirmed.
+
+
+## NES town and dungeon map editor
+
+The **NES Map Editor** workspace ports the map-data portion of the imported Town & Dungeon editor into the browser. It includes 28 named town, castle, shrine and cave regions with their source offsets and dimensions. Each cell is a 4-bit tile ID; two cells are packed per byte (high nibble first). Town and dungeon tile palettes are based on the upstream tile names.
+
+Load a compatible `.nes` ROM to read the selected region, paint cells, then export a patched ROM copy. The original selected file is never modified. You can also edit a blank map, save it in browser storage, and import/export standalone `dw-nes-map-v1` JSON files.
+
+**Compatibility and safety:** the adapter uses the byte offsets in the imported C# backend, which accesses the selected file directly. Confirm the ROM revision before using ROM import/export and keep a backup. The upstream source contains two inconsistencies that the browser adapter avoids: the Sunlight Shrine getter reads at 0xD34 while its setter writes at 0xD35 (the adapter uses the read offset 0xD34), and Rock Mountain Cave B2 is documented as 14 × 12 but its getter reads 0x62 bytes; the adapter uses the documented 14 × 12 dimensions (0x54 bytes). This is a map-data port, not a full ROM compatibility guarantee.
