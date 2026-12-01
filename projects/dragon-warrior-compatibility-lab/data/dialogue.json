@@ -1,0 +1,21 @@
+{
+  "dialogues": [
+    {
+      "id": "elder-intro",
+      "speaker": "Village Elder",
+      "lines": [
+        "Welcome, Wayfarer.",
+        "The Moonstone Cavern has grown restless.",
+        "Seek the warden and bring peace to the valley."
+      ]
+    },
+    {
+      "id": "innkeeper-greeting",
+      "speaker": "Innkeeper",
+      "lines": [
+        "Rest here for a while?",
+        "A good night's sleep restores your strength."
+      ]
+    }
+  ]
+}
