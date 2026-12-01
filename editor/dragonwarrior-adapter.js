@@ -39,12 +39,12 @@ function readDataURL(file){return new Promise((resolve,reject)=>{const reader=ne
 async function importFiles(files){
  const db=window.DWDataBridge?.load?.()||{},report={imported:[],ignored:[],assets:[],maps:[]};
  for(const file of Array.from(files||[])){
-  const name=file.name||'asset';
-  if(/\.(png|jpe?g|webp|gif|svg)$/i.test(name)){
+  const name=file.webkitRelativePath||file.name||'asset',base=file.name||name.split('/').pop();
+  if(/\.(png|jpe?g|webp|gif|svg)$/i.test(base)){
    if(file.size>1800000){report.ignored.push(name+' (over 1.8 MB local-storage import limit; optimize the image first)');continue}
    try{const dataUrl=await readDataURL(file),id='dwjs-asset-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),asset=saveAsset({id,name:base,path:name,type:'image',mime:file.type||'application/octet-stream',size:file.size,source:'User-selected authorized local file',dataUrl,importedAt:new Date().toISOString()});if(window.DWEngine?.AssetStore){window.DWDragonWarriorAssets=window.DWDragonWarriorAssets||new window.DWEngine.AssetStore();await window.DWDragonWarriorAssets.loadImage(id,dataUrl)}report.assets.push({name,id})}catch(e){report.ignored.push(name+' ('+e.message+')')}continue;
   }
-  if(!/\.json$/i.test(name)){report.ignored.push(name+' (unsupported file type)');continue}
+  if(!/\.json$/i.test(base)){report.ignored.push(name+' (unsupported file type)');continue}
   try{const obj=JSON.parse(await file.text()),found=detect(name,obj);if(found.kind==='unknown'){report.ignored.push(name+' (unrecognized JSON)');continue}
    if(found.kind==='assetMetadata'){const meta=read('dw-dragonwarrior-asset-metadata-v1',{});meta[name]=found.value;write('dw-dragonwarrior-asset-metadata-v1',meta);report.imported.push(name+' → asset metadata');continue}
    const list=Array.isArray(found.value)?found.value:[found.value];db[found.kind]=db[found.kind]||[];db[found.kind].push(...list);
