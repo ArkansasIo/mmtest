@@ -67,8 +67,10 @@ test('DragonWarriorJS local importer recognizes Tiled layers and data file famil
  assert.equal(api.detect('enemyTerritories.json',{territories:[]}).kind,'monsterZones');
  assert.equal(api.detect('enemyAtlas.json',{}).kind,'assetMetadata');
 });
-test('Text editor workbench includes dialogue, menu, title and ending text banks',()=>{
- const source=fs.readFileSync(path.join(__dirname,'..','editor','workbench.js'),'utf8');
+test('Dragon Warrior text editor port exposes all source editor banks',()=>{
+ const source=fs.readFileSync(path.join(__dirname,'..','editor','dragonwarrior-text-editor.js'),'utf8');
  assert.doesNotThrow(()=>new vm.Script(source));
- for(const key of ['Text & Dialogue Studio','dialogue','menus','titles','items','equipment','spells','monsters','credits','text-save','text-import','text-export'])assert.ok(source.includes(key),key+' missing');
+ const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+ for(const key of ['NPC Dialogue','Dialogue Editor 1','Dialogue Editor 9','Menus & Commands','Title Screens','Item Text','Equipment Text','Spell Text','Monster Messages','Ending & Credits','Control tokens'])assert.ok(source.includes(key),key+' missing');
+ assert.ok(html.includes('./editor/dragonwarrior-text-editor.js'));
 });
