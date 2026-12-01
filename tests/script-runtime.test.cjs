@@ -85,3 +85,47 @@ test('script IDE includes save, run, tick and reset controls', () => {
   for (const text of ['dw-script-editor','dw-script-save','dw-script-run','dw-script-tick','dw-script-reset','ScriptComponent','localStorage']) assert.ok(ideSource.includes(text), 'missing IDE feature '+text);
   assert.doesNotThrow(() => new Function(ideSource));
 });
+
+
+test('script components run automatically through Scene2D entity updates', () => {
+  const w = loadRuntime();
+  const scene = new w.DWEngine.Scene2D('Dungeon');
+  const entity = new w.DWEngine.Entity2D({id:'hero', name:'Hero'});
+  const events = [];
+  entity.addComponent(new w.DWEngine.ScriptComponent(`
+    function onStart() { print("ready"); }
+    function onUpdate(dt) { print("frame"); }
+  `, {onError:error => events.push(error.message)}));
+  scene.add(entity);
+  scene.update(1 / 60);
+  scene.update(1 / 60);
+  assert.deepEqual(Array.from(entity.components[0].interpreter.output), ['ready','frame','frame']);
+  assert.deepEqual(events, []);
+});
+
+test('script runtime errors disable only the failing component', () => {
+  const w = loadRuntime();
+  const scene = new w.DWEngine.Scene2D('Test');
+  const entity = new w.DWEngine.Entity2D({id:'broken'});
+  const errors = [];
+  const component = entity.addComponent(new w.DWEngine.ScriptComponent(
+    'function onUpdate(dt) { missingFunction(); }',
+    {onError:error => errors.push(error.message)}
+  ));
+  scene.add(entity);
+  scene.update(1 / 60);
+  scene.update(1 / 60);
+  assert.equal(component.enabled, false);
+  assert.match(errors[0], /Undefined variable/);
+});
+
+test('Studio exposes attach and detach hooks and persists script source', () => {
+  const editor = fs.readFileSync('editor/editor.js', 'utf8');
+  const ide = fs.readFileSync('editor/script-ide.js', 'utf8');
+  assert.match(editor, /attachScript:/);
+  assert.match(editor, /detachScript:/);
+  assert.match(editor, /scripts:state\.scripts/);
+  assert.match(editor, /new DWEngine\.ScriptComponent/);
+  assert.match(ide, /dw-script-attach/);
+  assert.match(ide, /saveProject/);
+});
