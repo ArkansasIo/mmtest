@@ -67,3 +67,7 @@ See [Editor Guide](docs/EDITOR_GUIDE.md) for usage and current limitations.
 ## Expanded editor workbench
 
 The IDE now includes page-based workspaces for world maps, towns/dungeons, UI layouts, game databases, items/equipment, spells, monsters/zones, shops/chests, dialogue, quests, battle events, animation, audio, and build/export. Additional Project, Create, Game Data, Editors, Tools, Window, Build, and Help menus expose these tools. Workbench records are stored in browser local storage and can be exported as JSON. See [Workbench Guide](docs/WORKBENCH_GUIDE.md) for scope and limitations.
+
+### Canonical game-data bridge
+
+Open **Data Bridge** in the editor to import common JSON exports from the Dragon Warrior data editors and normalize them into the shared v1 runtime database (items, spells, monsters, zones, shops, chests, dialogue and maps). The runtime exposes `DWEngine.getGameDatabase()` and `DWEngine.importGameDatabase(json)`. Export a normalized database from the Data Bridge page for use in game builds. See [Workbench Guide](docs/WORKBENCH_GUIDE.md). Source-specific formats still require inspection after the upstream repositories are imported.
