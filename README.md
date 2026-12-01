@@ -37,6 +37,21 @@ The script clones missing projects and fetches updates for existing checkouts.
 - Integrate through adapters and shared data contracts; do not blindly overlay files with colliding names.
 - The import script prepares source checkouts. It does not claim the projects are already merged into one executable engine.
 
+## 2D Studio IDE
+
+The repository root now contains a dependency-free browser editor. Open `index.html` locally or publish the repository root with GitHub Pages.
+
+Implemented workspace areas:
+- File/Edit/Scene/Tools/Window/Help menus and keyboard shortcuts.
+- Scene canvas, hierarchy, object inspector, selection/move tools, grid and zoom.
+- Tile palette and tile painting/eraser.
+- Asset browser with local image import.
+- Animation frame timeline controls.
+- Console, local save, project JSON import/export, and runtime preview.
+- Reusable 2D runtime primitives in `engine/runtime.js` for scenes, entities, transforms, Canvas rendering, camera, tile maps, AABB collision, keyboard input, animation, assets and the update loop.
+
+See [Editor Guide](docs/EDITOR_GUIDE.md) for usage and current limitations.
+
 ## Planned shared engine layers
 
 1. Game runtime adapter for DragonWarriorJS.
