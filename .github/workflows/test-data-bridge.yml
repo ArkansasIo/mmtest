@@ -2,6 +2,12 @@ name: Test data bridge
 on:
   push:
     paths:
+      - "tests/dnd5e-ai.test.cjs"
+      - "assets/original-rpg-sprite-atlas.svg"
+      - "data/dnd5e-arpg-database.json"
+      - "editor/dragonwarrior-adapter.js"
+      - "editor/ai-agent.js"
+      - "engine/dnd5e-rules.js"
       - "editor/data-bridge.js"
       - "engine/script-runtime.js"
       - "engine/project-settings.js"
@@ -29,6 +35,12 @@ on:
       - ".github/workflows/test-data-bridge.yml"
   pull_request:
     paths:
+      - "tests/dnd5e-ai.test.cjs"
+      - "assets/original-rpg-sprite-atlas.svg"
+      - "data/dnd5e-arpg-database.json"
+      - "editor/dragonwarrior-adapter.js"
+      - "editor/ai-agent.js"
+      - "engine/dnd5e-rules.js"
       - "engine/project-settings.js"
       - "tests/project-settings.test.cjs"
       - "editor/data-bridge.js"
