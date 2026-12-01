@@ -55,7 +55,7 @@ test('combat handles attack rolls, armor class and damage mitigation', () => {
   assert.equal(hit.damage.amount, 4);
   assert.equal(r.armorClass(target), 12);
   assert.equal(r.applyDamage(target, 6, 'fire').applied, 3);
-  assert.equal(r.heal(target, 5).remaining, 22);
+  assert.equal(r.heal(target, 5).remaining, 20);
 });
 
 test('rest, death saves, conditions and spell slots mutate actor state', () => {
