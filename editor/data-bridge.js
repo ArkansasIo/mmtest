@@ -60,4 +60,5 @@ function syncWorkbench(w){
 }
 function download(db){const errors=validate(db);if(errors.length)throw Error(errors.join('\n'));const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='dragon-warrior-game-database.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
 window.DWDataBridge={importObject,validate,syncWorkbench,download,load(){try{return JSON.parse(localStorage.getItem(STORAGE)||'null')||base()}catch{return base()}},storageKey:STORAGE};
+if(window.DWEngine){window.DWEngine.getGameDatabase=()=>window.DWDataBridge.load();window.DWEngine.importGameDatabase=input=>{const result=importObject(input);localStorage.setItem(STORAGE,JSON.stringify(result.database));window.DWEngine.gameDatabase=result.database;return result.report};window.DWEngine.gameDatabase=window.DWDataBridge.load()}
 })();
