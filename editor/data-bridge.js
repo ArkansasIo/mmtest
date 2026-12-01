@@ -8,14 +8,15 @@ const aliases={
  shops:['shops','shopData','storeData'],
  chests:['chests','treasureChests','treasureChestData','treasures'],
  dialogues:['dialogues','dialogue','texts','textData','messages','npcText'],
- maps:['maps','towns','dungeons','mapData','townData','dungeonData']
+ maps:['maps','towns','dungeons','mapData','townData','dungeonData'],
+ classes:['classes','characterClasses'],species:['species','races'],backgrounds:['backgrounds'],feats:['feats'],conditions:['conditions'],equipment:['equipmentData','equipmentRecords'],skills:['skills'],arpgClasses:['arpgClasses','jobs'],currencies:['currencies'],professions:['professions'],talentTrees:['talentTrees','talents'],worldRegions:['worldRegions','regions'],dungeonsData:['dungeonsData'],raids:['raids'],factions:['factions'],quests:['quests'],attributes:['attributes']
 };
 const arr=x=>Array.isArray(x)?x:(x&&typeof x==='object'?Object.values(x):[]);
 const pick=(o,names,fallback)=>{for(const n of names)if(o&&o[n]!==undefined&&o[n]!==null)return o[n];return fallback};
 const num=(v,d=0)=>{const n=Number(v);return Number.isFinite(n)?n:d};
 const id=(o,i,p)=>String(pick(o,['id','ID','key','name','Name'],p+'-'+(i+1))).trim().replace(/\s+/g,'-');
 const name=(o,i,p)=>String(pick(o,['name','Name','title','Title','label','text'],p+' '+(i+1)));
-const base=()=>({version:1,items:[],spells:[],monsters:[],monsterZones:[],shops:[],chests:[],dialogues:[],maps:[]});
+const base=()=>({version:2,items:[],spells:[],monsters:[],monsterZones:[],shops:[],chests:[],dialogues:[],maps:[],classes:[],species:[],backgrounds:[],feats:[],conditions:[],equipment:[],skills:[],arpgClasses:[],currencies:[],professions:[],talentTrees:[],worldRegions:[],dungeonsData:[],raids:[],factions:[],quests:[],attributes:[]});
 function mapRecord(kind,o,i){
  if(!o||typeof o!=='object')o={value:o};
  const rid=id(o,i,kind),n=name(o,i,kind);
@@ -39,7 +40,7 @@ function importObject(input){
   const values=arr(found);out[kind]=values.map((v,i)=>mapRecord(kind,v,i));report.imported.push(kind+': '+values.length);
  }
  if(!report.imported.length)report.warnings.push('No recognized data arrays were found. Expected arrays such as items, spells, monsters, shops, chests, maps or dialogues.');
- const mapIds=new Set(out.maps.map(x=>x.id));const itemIds=new Set(out.items.map(x=>x.id));const monsterIds=new Set(out.monsters.map(x=>x.id));
+ out.ruleset=root.ruleset||{};out.systems=root.systems||{};out.attribution=root.attribution||{};out.worldRegions=arr(root.world?.regions||root.worldRegions);\n const mapIds=new Set(out.maps.map(x=>x.id));const itemIds=new Set(out.items.map(x=>x.id));const monsterIds=new Set(out.monsters.map(x=>x.id));
  out.monsterZones.forEach(z=>{if(!mapIds.has(z.mapId))report.warnings.push('Monster zone '+z.id+' references map '+z.mapId+' that is not in this import.')});
  out.monsters.forEach(m=>{if(m.hp<1)report.warnings.push('Monster '+m.id+' has invalid HP; set to 1.');});
  out.shops.forEach(s=>s.inventory.forEach(x=>{if(!itemIds.has(x.itemId))report.warnings.push('Shop '+s.id+' references item '+x.itemId+' not included in this import.')}));
@@ -55,19 +56,15 @@ function validate(db){
  return errors;
 }
 function syncWorkbench(w){
- const normalized=importObject({items:arr(w.items||w.equipment),spells:arr(w.spells),monsters:arr(w.monsters),monsterZones:arr(w.zones||w.monsterZones),shops:arr(w.shops),chests:arr(w.chests),dialogues:arr(w.dialogue||w.dialogues),maps:arr(w.maps)}).database;
- // Preserve the built-in 16x10 terrain painter as canonical map data instead of
- // silently dropping its tile indices during runtime synchronization.
- if(Array.isArray(w.map)&&w.map.length){
-  const tiles=w.map.slice(0,160).map(v=>Math.max(0,Math.min(7,num(v,0))));
-  while(tiles.length<160)tiles.push(0);
-  const existing=normalized.maps.find(m=>m.id==='workbench-overworld');
-  const editorMap={id:'workbench-overworld',name:'Workbench Overworld',kind:'overworld',tiledJsonPath:'',warps:[],tilemap:{width:16,height:10,tileSize:32,layerName:'Terrain',data:tiles,terrain:['Grass','Dirt','Water','Stone','Sand','Forest','Wall','Lava']}};
-  if(existing)Object.assign(existing,editorMap);else normalized.maps.push(editorMap);
- }
+ const previous=load();
+ const input={...previous,items:w.items??w.equipment??previous.items,spells:w.spells??previous.spells,monsters:w.monsters??previous.monsters,monsterZones:w.zones??w.monsterZones??previous.monsterZones,shops:w.shops??previous.shops,chests:w.chests??previous.chests,dialogues:w.dialogue??w.dialogues??previous.dialogues,maps:w.maps??previous.maps};
+ const normalized=importObject(input).database;
+ if(Array.isArray(w.map)&&w.map.length){const tiles=w.map.slice(0,160).map(v=>Math.max(0,Math.min(7,num(v,0))));while(tiles.length<160)tiles.push(0);const editorMap={id:'workbench-overworld',name:'Workbench Overworld',kind:'overworld',tiledJsonPath:'',warps:[],tilemap:{width:16,height:10,tileSize:32,layerName:'Terrain',data:tiles,terrain:['Grass','Dirt','Water','Stone','Sand','Forest','Wall','Lava']}};const existing=normalized.maps.find(m=>m.id==='workbench-overworld');if(existing)Object.assign(existing,editorMap);else normalized.maps.push(editorMap)}
  localStorage.setItem(STORAGE,JSON.stringify(normalized));if(window.DWEngine)window.DWEngine.gameDatabase=normalized;return normalized;
 }
+function save(db){const errors=validate(db);if(errors.length)throw Error(errors.join('\\n'));localStorage.setItem(STORAGE,JSON.stringify(db));if(window.DWEngine)window.DWEngine.gameDatabase=db;return db}
+async function loadSeed(url='./data/dnd5e-arpg-database.json'){const r=await fetch(url);if(!r.ok)throw Error('Database seed fetch failed: '+r.status);const seed=await r.json(),existing=load(),merged={...seed,...existing};for(const [k,v] of Object.entries(seed))if(Array.isArray(v)){const local=Array.isArray(existing[k])?existing[k]:[],ids=new Set(local.map(x=>x?.id).filter(Boolean));merged[k]=[...v.filter(x=>!ids.has(x?.id)),...local]}merged.version=Math.max(Number(seed.schemaVersion||seed.version||1),Number(existing.version||1));if(window.DWEngine)window.DWEngine.gameDatabase=merged;localStorage.setItem(STORAGE,JSON.stringify(merged));return merged}
 function download(db){const errors=validate(db);if(errors.length)throw Error(errors.join('\n'));const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='dragon-warrior-game-database.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
-window.DWDataBridge={importObject,validate,syncWorkbench,download,load(){try{return JSON.parse(localStorage.getItem(STORAGE)||'null')||base()}catch{return base()}},storageKey:STORAGE};
-if(window.DWEngine){window.DWEngine.getGameDatabase=()=>window.DWDataBridge.load();window.DWEngine.importGameDatabase=input=>{const result=importObject(input);localStorage.setItem(STORAGE,JSON.stringify(result.database));window.DWEngine.gameDatabase=result.database;return result.report};window.DWEngine.gameDatabase=window.DWDataBridge.load()}
+window.DWDataBridge={importObject,validate,syncWorkbench,save,loadSeed,download,load(){try{return JSON.parse(localStorage.getItem(STORAGE)||'null')||base()}catch{return base()}},storageKey:STORAGE};
+if(window.DWEngine){window.DWEngine.getGameDatabase=()=>window.DWDataBridge.load();window.DWEngine.importGameDatabase=input=>{const result=importObject(input);localStorage.setItem(STORAGE,JSON.stringify(result.database));window.DWEngine.gameDatabase=result.database;return result.report};window.DWEngine.gameDatabase=window.DWDataBridge.load();window.DWDataBridge.loadSeed().then(db=>{window.DWEngine.gameDatabase=db;window.DW5eRules?.load?.().catch(e=>console.warn('5e rules data unavailable',e))}).catch(e=>console.warn('Game database seed unavailable',e))}
 })();
