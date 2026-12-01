@@ -50,3 +50,15 @@ test('syncs workbench data for runtime consumption', () => {
   assert.equal(database.dialogues[0].npcId, 'npc1');
   assert.deepEqual(Array.from(bridge.validate(database)), []);
 });
+
+test('preserves the 16x10 terrain editor map in the canonical runtime database', () => {
+  const tiles = Array.from({ length: 160 }, (_, i) => i % 8);
+  const database = bridge.syncWorkbench({ map: tiles, items: [], spells: [], monsters: [], zones: [], shops: [], chests: [], dialogue: [], maps: [] });
+  const map = database.maps.find(x => x.id === 'workbench-overworld');
+  assert.ok(map);
+  assert.equal(map.tilemap.width, 16);
+  assert.equal(map.tilemap.height, 10);
+  assert.equal(map.tilemap.data.length, 160);
+  assert.equal(map.tilemap.data[7], 7);
+  assert.deepEqual(Array.from(map.tilemap.terrain), ['Grass', 'Dirt', 'Water', 'Stone', 'Sand', 'Forest', 'Wall', 'Lava']);
+});
