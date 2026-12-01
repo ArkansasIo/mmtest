@@ -1,6 +1,6 @@
 /* Dragon Warrior Studio: d20/5e-compatible rules kernel. */
 (()=>{'use strict';
-const DATA=window.DW5eData||{};
+let DATA=window.DW5eData||{};
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const mod=n=>Math.floor((Number(n||10)-10)/2);
 const die=(sides,rng=Math.random)=>Math.floor(rng()*sides)+1;
@@ -24,5 +24,5 @@ function rest(actor,type='long'){if(type==='short'){actor.hitDice=actor.hitDice|
 function addCondition(actor,id,duration=null){if(!(DATA.ruleset?.conditions||[]).includes(id))throw Error('Unknown condition: '+id);actor.conditions=actor.conditions||[];if(!actor.conditions.some(x=>x.id===id))actor.conditions.push({id,duration});return actor.conditions}
 function removeCondition(actor,id){actor.conditions=(actor.conditions||[]).filter(x=>x.id!==id);return actor.conditions}
 function validateActor(a){const errors=[];if(!a||typeof a!=='object')return ['Actor must be an object'];for(const k of ['str','dex','con','int','wis','cha']){const n=a.abilities?.[k]??a.abilityScores?.[k];if(n!=null&&(!Number.isFinite(Number(n))||n<1||n>30))errors.push('Ability '+k+' must be 1–30')}if(a.hp!=null&&(!Number.isFinite(a.hp)||a.hp<0))errors.push('HP must be non-negative');if(a.level!=null&&(!Number.isInteger(a.level)||a.level<1||a.level>20))errors.push('Level must be 1–20');return errors}
-window.DW5eRules={version:'1.0.0',data:()=>DATA,rollDice,rollD20,abilityModifier,proficiency,levelForXP,check,skillCheck,savingThrow,armorClass,attack,applyDamage,heal,initiative,deathSave,spendSpellSlot,rest,addCondition,removeCondition,validateActor};
+window.DW5eRules={version:'1.0.0',data:()=>DATA,async load(url='./data/dnd5e-arpg-database.json'){const r=await fetch(url);if(!r.ok)throw Error('Could not load game database: '+r.status);DATA=await r.json();window.DW5eData=DATA;return DATA;},rollDice,rollD20,abilityModifier,proficiency,levelForXP,check,skillCheck,savingThrow,armorClass,attack,applyDamage,heal,initiative,deathSave,spendSpellSlot,rest,addCondition,removeCondition,validateActor};
 })();
