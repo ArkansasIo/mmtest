@@ -63,3 +63,7 @@ See [Editor Guide](docs/EDITOR_GUIDE.md) for usage and current limitations.
 3. Import/export adapters for each editor's native data format.
 4. Validation and conversion tests.
 5. Unified editor launcher and build pipeline.
+
+## Expanded editor workbench
+
+The IDE now includes page-based workspaces for world maps, towns/dungeons, UI layouts, game databases, items/equipment, spells, monsters/zones, shops/chests, dialogue, quests, battle events, animation, audio, and build/export. Additional Project, Create, Game Data, Editors, Tools, Window, Build, and Help menus expose these tools. Workbench records are stored in browser local storage and can be exported as JSON. See [Workbench Guide](docs/WORKBENCH_GUIDE.md) for scope and limitations.
