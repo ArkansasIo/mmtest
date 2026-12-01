@@ -54,6 +54,10 @@ test('all shared 2D runtime subsystems execute in a headless compatibility smoke
  const loop=new E.EngineLoop(scene,renderer);loop.start();rafCallback(116);assert.ok(ticks>=2);loop.stop();
  const environment=new E.Environment2D({events:[{id:'gate',pages:[{commands:[{type:'message',text:'Open'}]}]}]});assert.ok(environment.interact('gate'));assert.equal(environment.messages[0],'Open');
  assert.ok(window.DWScript&&window.DW5eRules);
+ const script=window.DWScript.run('let power = 2; function strike(x) { return x * 3; } print(strike(power));');assert.equal(script.output[0],'6');
+ const hero=window.DW5eRules.createCharacter({name:'Wayfarer',classId:'fighter',abilities:{str:16,con:14,dex:12}}),foe={id:'foe',hp:20,maxHp:20,level:1,speed:30,abilities:{dex:10},armor:{base:10}};
+ const hit=window.DW5eRules.attack(hero,foe,{damage:'1d6+2',rng:()=>.99});assert.ok(hit.hit);assert.ok(foe.hp<20);
+ const battle=new window.DW5eRules.CombatEncounter([hero,foe],{rng:()=>.5});battle.start();assert.ok(battle.current);assert.equal(battle.spend('action'),true);
 });
 test('DragonWarriorJS local importer recognizes Tiled layers and data file families',()=>{
  const source=fs.readFileSync(path.join(__dirname,'..','editor','dragonwarrior-adapter.js'),'utf8');
