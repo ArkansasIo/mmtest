@@ -29,3 +29,46 @@ test('project explicitly uses original studio assets and does not vendor upstrea
  assert.match(read('assets/README.md'),/does not vendor DragonWarriorJS/);
  assert.ok(fs.existsSync(path.join(__dirname,'..','assets','original-rpg-sprite-atlas.svg')));
 });
+
+test('all shared 2D runtime subsystems execute in a headless compatibility smoke test',async()=>{
+ const runtime=fs.readFileSync(path.join(__dirname,'..','engine','runtime.js'),'utf8');
+ const envSource=fs.readFileSync(path.join(__dirname,'..','engine','environment-runtime.js'),'utf8');
+ const scriptSource=fs.readFileSync(path.join(__dirname,'..','engine','script-runtime.js'),'utf8');
+ const dndSource=fs.readFileSync(path.join(__dirname,'..','engine','dnd5e-rules.js'),'utf8');
+ const listeners={};let rafCallback=null,rafId=0,draws=0;
+ const ctx={fillRect(){draws++},save(){},restore(){},translate(){},scale(){},rotate(){}};
+ const window={addEventListener:(n,fn)=>listeners[n]=fn,navigator:{getGamepads:()=>[]},DWProjectSettings:{get:()=>({input:{}}),applyRenderer:()=>{}}};
+ const sandbox={window,Image:class{set src(v){this.onload?.()}},performance:{now:()=>100},requestAnimationFrame:fn=>(rafCallback=fn,++rafId),cancelAnimationFrame:()=>{},console,Math,Number,String,Object,Array,Map,Set,Promise,Error,TypeError,Date,JSON,Uint8Array};
+ vm.runInNewContext(runtime,sandbox);vm.runInNewContext(envSource,sandbox);vm.runInNewContext(scriptSource,sandbox);vm.runInNewContext(dndSource,sandbox);
+ const E=window.DWEngine;assert.ok(E.Vector2&&E.Entity2D&&E.Scene2D&&E.Camera2D&&E.CollisionWorld&&E.TileMap&&E.Animation2D&&E.Input2D&&E.AssetStore&&E.Renderer2D&&E.EngineLoop&&E.Environment2D&&E.ScriptComponent);
+ const v=new E.Vector2(2,3).add(new E.Vector2(1,4));assert.equal(v.x,3);assert.equal(v.y,7);
+ const scene=new E.Scene2D('test'),entity=new E.Entity2D({id:'hero',x:1,y:2});let ticks=0;entity.addComponent({update(){ticks++}});scene.add(entity);scene.update(.016);assert.equal(ticks,1);
+ const camera=new E.Camera2D(320,240);const point=new E.Vector2(30,40);assert.ok(Math.abs(camera.screenToWorld(camera.worldToScreen(point)).x-30)<.001);
+ assert.ok(new E.AABB(0,0,8,8).intersects(new E.AABB(4,4,8,8)));
+ const wall=new E.Entity2D({id:'wall',x:10,y:0,width:8,height:20}),world=new E.CollisionWorld();world.add(wall);const moving=new E.Entity2D({id:'moving',x:0,y:0,width:8,height:8});assert.equal(world.move(moving,5,0).dx,0);
+ const map=new E.TileMap(2,2,16),layer=map.addLayer();map.set(layer,1,1,3);assert.equal(E.TileMap.fromJSON(map.toJSON()).get(layer,1,1),3);
+ const anim=new E.Animation2D([0,1],10);anim.play();anim.update(.11);assert.equal(anim.current,1);
+ const keys={};const target={navigator:{getGamepads:()=>[]},addEventListener:(n,fn)=>keys[n]=fn};const input=new E.Input2D(target);keys.keydown({key:'enter'});assert.ok(input.down('enter'));
+ const assets=new E.AssetStore();await assets.loadImage('sample','sample.svg');assert.ok(assets.image('sample'));
+ const renderer=new E.Renderer2D({width:100,height:100,getContext:()=>ctx});renderer.drawScene(scene);assert.ok(draws>=2);
+ const loop=new E.EngineLoop(scene,renderer);loop.start();rafCallback(116);assert.ok(ticks>=2);loop.stop();
+ const environment=new E.Environment2D({events:[{id:'gate',pages:[{commands:[{type:'message',text:'Open'}]}]}]});assert.ok(environment.interact('gate'));assert.equal(environment.messages[0],'Open');
+ assert.ok(window.DWScript&&window.DW5eRules);
+});
+test('DragonWarriorJS local importer recognizes Tiled layers and data file families',()=>{
+ const source=fs.readFileSync(path.join(__dirname,'..','editor','dragonwarrior-adapter.js'),'utf8');
+ const local={getItem:()=>null,setItem:()=>{}},window={};const sandbox={window,localStorage:local,document:{querySelector:()=>null},console,Date,Math,Promise,Error,Array,Object,String,Number,JSON,RegExp};
+ vm.runInNewContext(source,sandbox);
+ const api=window.DWDragonWarriorAdapter;
+ const tiled={name:'Greenfield',width:2,height:2,tilewidth:16,tileheight:16,layers:[{name:'tileLayer',type:'tilelayer',width:2,height:2,data:[1,2,3,4]},{name:'collisionLayer',type:'tilelayer',width:2,height:2,data:[0,1,0,0]},{name:'warpLayer',type:'objectgroup',objects:[{id:1,type:'warp',x:16,y:16,properties:[{name:'map',value:'town'}]}]},{name:'enemyTerritoryLayer',type:'tilelayer',width:2,height:2,data:[0,0,1,1]}]};
+ const map=api.normalizeMap('maps/overworld.json',tiled);assert.equal(map.layers.length,4);assert.equal(map.collision[1],1);assert.equal(map.enemyTerritory[3],1);assert.equal(map.objects[0].type,'warp');
+ assert.equal(api.detect('equipment.json',{equipment:[]}).kind,'items');
+ assert.equal(api.detect('enemies.json',{enemies:[]}).kind,'monsters');
+ assert.equal(api.detect('enemyTerritories.json',{territories:[]}).kind,'monsterZones');
+ assert.equal(api.detect('enemyAtlas.json',{}).kind,'assetMetadata');
+});
+test('Text editor workbench includes dialogue, menu, title and ending text banks',()=>{
+ const source=fs.readFileSync(path.join(__dirname,'..','editor','workbench.js'),'utf8');
+ assert.doesNotThrow(()=>new vm.Script(source));
+ for(const key of ['Text & Dialogue Studio','dialogue','menus','titles','items','equipment','spells','monsters','credits','text-save','text-import','text-export'])assert.ok(source.includes(key),key+' missing');
+});
