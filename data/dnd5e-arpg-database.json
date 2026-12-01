@@ -186,7 +186,362 @@
       "lawful-evil",
       "neutral-evil",
       "chaotic-evil"
-    ]
+    ],
+    "spellSlotProgression": {
+      "fullCaster": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          3
+        ],
+        [
+          4,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "halfCaster": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          3
+        ],
+        [
+          4,
+          3,
+          3
+        ],
+        [
+          4,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          1
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
+          3,
+          3,
+          2
+        ]
+      ],
+      "pactMagic": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    "spellcastingClasses": {
+      "fullCaster": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "halfCaster": [
+        "paladin",
+        "ranger"
+      ],
+      "pactMagic": [
+        "warlock"
+      ]
+    },
+    "actionEconomy": {
+      "perTurn": [
+        "action",
+        "bonus",
+        "reaction"
+      ],
+      "movementFeet": "speed",
+      "roundSeconds": 6,
+      "initiative": "d20+dexterityModifier"
+    },
+    "restRules": {
+      "shortRestHours": 1,
+      "longRestHours": 8,
+      "shortRestHitDice": true,
+      "longRestHitPoints": "restore to maximum",
+      "longRestHitDice": "recover half total spent hit dice rounded down"
+    },
+    "deathSaves": {
+      "successesToStable": 3,
+      "failuresToDeath": 3,
+      "natural20": "regain 1 hit point",
+      "natural1": "two failures"
+    }
   },
   "classes": [
     {
@@ -202,12 +557,77 @@
         "con"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "rage",
+          "name": "Rage",
+          "level": 1
+        },
+        {
+          "id": "unarmored-defense",
+          "name": "Unarmored Defense",
+          "level": 2
+        },
+        {
+          "id": "reckless-attack",
+          "name": "Reckless Attack",
+          "level": 3
+        },
+        {
+          "id": "danger-sense",
+          "name": "Danger Sense",
+          "level": 5
+        },
+        {
+          "id": "primal-path",
+          "name": "Primal Path",
+          "level": 6
+        },
+        {
+          "id": "extra-attack",
+          "name": "Extra Attack",
+          "level": 7
+        },
+        {
+          "id": "fast-movement",
+          "name": "Fast Movement",
+          "level": 9
+        },
+        {
+          "id": "feral-instinct",
+          "name": "Feral Instinct",
+          "level": 10
+        },
+        {
+          "id": "brutal-critical",
+          "name": "Brutal Critical",
+          "level": 11
+        },
+        {
+          "id": "relentless-rage",
+          "name": "Relentless Rage",
+          "level": 13
+        },
+        {
+          "id": "persistent-rage",
+          "name": "Persistent Rage",
+          "level": 14
+        },
+        {
+          "id": "indomitable-might",
+          "name": "Indomitable Might",
+          "level": 15
+        },
+        {
+          "id": "primal-champion",
+          "name": "Primal Champion",
+          "level": 17
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "bard",
@@ -222,12 +642,62 @@
         "cha"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "spellcasting",
+          "name": "Spellcasting",
+          "level": 1
+        },
+        {
+          "id": "bardic-inspiration",
+          "name": "Bardic Inspiration",
+          "level": 2
+        },
+        {
+          "id": "jack-of-all-trades",
+          "name": "Jack of All Trades",
+          "level": 3
+        },
+        {
+          "id": "song-of-rest",
+          "name": "Song of Rest",
+          "level": 5
+        },
+        {
+          "id": "expertise",
+          "name": "Expertise",
+          "level": 6
+        },
+        {
+          "id": "font-of-inspiration",
+          "name": "Font of Inspiration",
+          "level": 7
+        },
+        {
+          "id": "countercharm",
+          "name": "Countercharm",
+          "level": 9
+        },
+        {
+          "id": "bard-college",
+          "name": "Bard College",
+          "level": 10
+        },
+        {
+          "id": "additional-magical-secrets",
+          "name": "Additional Magical Secrets",
+          "level": 11
+        },
+        {
+          "id": "superior-inspiration",
+          "name": "Superior Inspiration",
+          "level": 13
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "cleric",
@@ -242,12 +712,37 @@
         "cha"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "spellcasting",
+          "name": "Spellcasting",
+          "level": 1
+        },
+        {
+          "id": "divine-domain",
+          "name": "Divine Domain",
+          "level": 2
+        },
+        {
+          "id": "channel-divinity",
+          "name": "Channel Divinity",
+          "level": 3
+        },
+        {
+          "id": "destroy-undead",
+          "name": "Destroy Undead",
+          "level": 5
+        },
+        {
+          "id": "divine-intervention",
+          "name": "Divine Intervention",
+          "level": 6
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "druid",
@@ -262,12 +757,52 @@
         "wis"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "druidic",
+          "name": "Druidic",
+          "level": 1
+        },
+        {
+          "id": "spellcasting",
+          "name": "Spellcasting",
+          "level": 2
+        },
+        {
+          "id": "druid-circle",
+          "name": "Druid Circle",
+          "level": 3
+        },
+        {
+          "id": "wild-shape",
+          "name": "Wild Shape",
+          "level": 5
+        },
+        {
+          "id": "ability-score-improvement",
+          "name": "Ability Score Improvement",
+          "level": 6
+        },
+        {
+          "id": "timeless-body",
+          "name": "Timeless Body",
+          "level": 7
+        },
+        {
+          "id": "beast-spells",
+          "name": "Beast Spells",
+          "level": 9
+        },
+        {
+          "id": "archdruid",
+          "name": "Archdruid",
+          "level": 10
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "fighter",
@@ -282,12 +817,42 @@
         "con"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "fighting-style",
+          "name": "Fighting Style",
+          "level": 1
+        },
+        {
+          "id": "second-wind",
+          "name": "Second Wind",
+          "level": 2
+        },
+        {
+          "id": "action-surge",
+          "name": "Action Surge",
+          "level": 3
+        },
+        {
+          "id": "martial-archetype",
+          "name": "Martial Archetype",
+          "level": 5
+        },
+        {
+          "id": "extra-attack",
+          "name": "Extra Attack",
+          "level": 6
+        },
+        {
+          "id": "indomitable",
+          "name": "Indomitable",
+          "level": 7
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "monk",
@@ -302,12 +867,92 @@
         "dex"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "unarmored-defense",
+          "name": "Unarmored Defense",
+          "level": 1
+        },
+        {
+          "id": "martial-arts",
+          "name": "Martial Arts",
+          "level": 2
+        },
+        {
+          "id": "ki",
+          "name": "Ki",
+          "level": 3
+        },
+        {
+          "id": "unarmored-movement",
+          "name": "Unarmored Movement",
+          "level": 5
+        },
+        {
+          "id": "deflect-missiles",
+          "name": "Deflect Missiles",
+          "level": 6
+        },
+        {
+          "id": "slow-fall",
+          "name": "Slow Fall",
+          "level": 7
+        },
+        {
+          "id": "extra-attack",
+          "name": "Extra Attack",
+          "level": 9
+        },
+        {
+          "id": "stunning-strike",
+          "name": "Stunning Strike",
+          "level": 10
+        },
+        {
+          "id": "ki-empowered-strikes",
+          "name": "Ki-Empowered Strikes",
+          "level": 11
+        },
+        {
+          "id": "evasion",
+          "name": "Evasion",
+          "level": 13
+        },
+        {
+          "id": "stillness-of-mind",
+          "name": "Stillness of Mind",
+          "level": 14
+        },
+        {
+          "id": "purity-of-body",
+          "name": "Purity of Body",
+          "level": 15
+        },
+        {
+          "id": "diamond-soul",
+          "name": "Diamond Soul",
+          "level": 17
+        },
+        {
+          "id": "timeless-body",
+          "name": "Timeless Body",
+          "level": 18
+        },
+        {
+          "id": "empty-body",
+          "name": "Empty Body",
+          "level": 20
+        },
+        {
+          "id": "perfect-self",
+          "name": "Perfect Self",
+          "level": 20
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "paladin",
@@ -322,12 +967,67 @@
         "cha"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "divine-sense",
+          "name": "Divine Sense",
+          "level": 1
+        },
+        {
+          "id": "lay-on-hands",
+          "name": "Lay on Hands",
+          "level": 2
+        },
+        {
+          "id": "fighting-style",
+          "name": "Fighting Style",
+          "level": 3
+        },
+        {
+          "id": "spellcasting",
+          "name": "Spellcasting",
+          "level": 5
+        },
+        {
+          "id": "divine-smite",
+          "name": "Divine Smite",
+          "level": 6
+        },
+        {
+          "id": "sacred-oath",
+          "name": "Sacred Oath",
+          "level": 7
+        },
+        {
+          "id": "extra-attack",
+          "name": "Extra Attack",
+          "level": 9
+        },
+        {
+          "id": "aura-of-protection",
+          "name": "Aura of Protection",
+          "level": 10
+        },
+        {
+          "id": "aura-of-courage",
+          "name": "Aura of Courage",
+          "level": 11
+        },
+        {
+          "id": "improved-divine-smite",
+          "name": "Improved Divine Smite",
+          "level": 13
+        },
+        {
+          "id": "cleansing-touch",
+          "name": "Cleansing Touch",
+          "level": 14
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "ranger",
@@ -342,12 +1042,67 @@
         "dex"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "favored-enemy",
+          "name": "Favored Enemy",
+          "level": 1
+        },
+        {
+          "id": "natural-explorer",
+          "name": "Natural Explorer",
+          "level": 2
+        },
+        {
+          "id": "fighting-style",
+          "name": "Fighting Style",
+          "level": 3
+        },
+        {
+          "id": "spellcasting",
+          "name": "Spellcasting",
+          "level": 5
+        },
+        {
+          "id": "ranger-archetype",
+          "name": "Ranger Archetype",
+          "level": 6
+        },
+        {
+          "id": "extra-attack",
+          "name": "Extra Attack",
+          "level": 7
+        },
+        {
+          "id": "land-s-stride",
+          "name": "Land's Stride",
+          "level": 9
+        },
+        {
+          "id": "hide-in-plain-sight",
+          "name": "Hide in Plain Sight",
+          "level": 10
+        },
+        {
+          "id": "vanish",
+          "name": "Vanish",
+          "level": 11
+        },
+        {
+          "id": "feral-senses",
+          "name": "Feral Senses",
+          "level": 13
+        },
+        {
+          "id": "foe-slayer",
+          "name": "Foe Slayer",
+          "level": 14
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "rogue",
@@ -362,12 +1117,72 @@
         "int"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "expertise",
+          "name": "Expertise",
+          "level": 1
+        },
+        {
+          "id": "sneak-attack",
+          "name": "Sneak Attack",
+          "level": 2
+        },
+        {
+          "id": "thieves-cant",
+          "name": "Thieves' Cant",
+          "level": 3
+        },
+        {
+          "id": "cunning-action",
+          "name": "Cunning Action",
+          "level": 5
+        },
+        {
+          "id": "roguish-archetype",
+          "name": "Roguish Archetype",
+          "level": 6
+        },
+        {
+          "id": "uncanny-dodge",
+          "name": "Uncanny Dodge",
+          "level": 7
+        },
+        {
+          "id": "evasion",
+          "name": "Evasion",
+          "level": 9
+        },
+        {
+          "id": "reliable-talent",
+          "name": "Reliable Talent",
+          "level": 10
+        },
+        {
+          "id": "blindsense",
+          "name": "Blindsense",
+          "level": 11
+        },
+        {
+          "id": "slippery-mind",
+          "name": "Slippery Mind",
+          "level": 13
+        },
+        {
+          "id": "elusive",
+          "name": "Elusive",
+          "level": 14
+        },
+        {
+          "id": "stroke-of-luck",
+          "name": "Stroke of Luck",
+          "level": 15
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "sorcerer",
@@ -382,12 +1197,37 @@
         "cha"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "spellcasting",
+          "name": "Spellcasting",
+          "level": 1
+        },
+        {
+          "id": "sorcerous-origin",
+          "name": "Sorcerous Origin",
+          "level": 2
+        },
+        {
+          "id": "font-of-magic",
+          "name": "Font of Magic",
+          "level": 3
+        },
+        {
+          "id": "metamagic",
+          "name": "Metamagic",
+          "level": 5
+        },
+        {
+          "id": "sorcerous-restoration",
+          "name": "Sorcerous Restoration",
+          "level": 6
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "warlock",
@@ -402,12 +1242,42 @@
         "cha"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "otherworldly-patron",
+          "name": "Otherworldly Patron",
+          "level": 1
+        },
+        {
+          "id": "pact-magic",
+          "name": "Pact Magic",
+          "level": 2
+        },
+        {
+          "id": "eldritch-invocations",
+          "name": "Eldritch Invocations",
+          "level": 3
+        },
+        {
+          "id": "pact-boon",
+          "name": "Pact Boon",
+          "level": 5
+        },
+        {
+          "id": "mystic-arcanum",
+          "name": "Mystic Arcanum",
+          "level": 6
+        },
+        {
+          "id": "eldritch-master",
+          "name": "Eldritch Master",
+          "level": 7
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     },
     {
       "id": "wizard",
@@ -422,12 +1292,37 @@
         "wis"
       ],
       "features": [
-        "Spellcasting",
-        "Subclass Feature",
-        "Ability Score Improvement",
-        "Core Class Feature",
-        "Advanced Class Feature"
-      ]
+        {
+          "id": "spellcasting",
+          "name": "Spellcasting",
+          "level": 1
+        },
+        {
+          "id": "arcane-recovery",
+          "name": "Arcane Recovery",
+          "level": 2
+        },
+        {
+          "id": "arcane-tradition",
+          "name": "Arcane Tradition",
+          "level": 3
+        },
+        {
+          "id": "spell-mastery",
+          "name": "Spell Mastery",
+          "level": 5
+        },
+        {
+          "id": "signature-spells",
+          "name": "Signature Spells",
+          "level": 6
+        }
+      ],
+      "proficiencyChoices": {
+        "skills": 2,
+        "tools": 0
+      },
+      "levelCap": 20
     }
   ],
   "species": [
@@ -436,192 +1331,404 @@
       "name": "Dragonborn",
       "size": "medium",
       "speed": 30,
-      "traits": [],
+      "traits": [
+        {
+          "id": "draconic-ancestry",
+          "name": "Draconic Ancestry"
+        },
+        {
+          "id": "breath-weapon",
+          "name": "Breath Weapon"
+        },
+        {
+          "id": "damage-resistance",
+          "name": "Damage Resistance"
+        }
+      ],
       "languages": [
         "common",
         "one-extra"
-      ]
+      ],
+      "abilityBonuses": {
+        "str": 2,
+        "cha": 1
+      }
     },
     {
       "id": "dwarf",
       "name": "Dwarf",
       "size": "medium",
       "speed": 25,
-      "traits": [],
+      "traits": [
+        {
+          "id": "darkvision",
+          "name": "Darkvision"
+        },
+        {
+          "id": "dwarven-resilience",
+          "name": "Dwarven Resilience"
+        },
+        {
+          "id": "dwarven-combat-training",
+          "name": "Dwarven Combat Training"
+        },
+        {
+          "id": "tool-proficiency",
+          "name": "Tool Proficiency"
+        },
+        {
+          "id": "stonecunning",
+          "name": "Stonecunning"
+        }
+      ],
       "languages": [
         "common",
-        "one-extra"
-      ]
+        "dwarvish"
+      ],
+      "abilityBonuses": {
+        "con": 2
+      }
     },
     {
       "id": "elf",
       "name": "Elf",
       "size": "medium",
       "speed": 30,
-      "traits": [],
+      "traits": [
+        {
+          "id": "darkvision",
+          "name": "Darkvision"
+        },
+        {
+          "id": "keen-senses",
+          "name": "Keen Senses"
+        },
+        {
+          "id": "fey-ancestry",
+          "name": "Fey Ancestry"
+        },
+        {
+          "id": "trance",
+          "name": "Trance"
+        }
+      ],
       "languages": [
         "common",
-        "one-extra"
-      ]
+        "elvish"
+      ],
+      "abilityBonuses": {
+        "dex": 2
+      }
     },
     {
       "id": "gnome",
       "name": "Gnome",
       "size": "small",
       "speed": 25,
-      "traits": [],
+      "traits": [
+        {
+          "id": "darkvision",
+          "name": "Darkvision"
+        },
+        {
+          "id": "gnome-cunning",
+          "name": "Gnome Cunning"
+        }
+      ],
       "languages": [
         "common",
         "one-extra"
-      ]
+      ],
+      "abilityBonuses": {
+        "int": 2
+      }
     },
     {
       "id": "half-elf",
       "name": "Half-Elf",
       "size": "medium",
       "speed": 30,
-      "traits": [],
+      "traits": [
+        {
+          "id": "darkvision",
+          "name": "Darkvision"
+        },
+        {
+          "id": "fey-ancestry",
+          "name": "Fey Ancestry"
+        },
+        {
+          "id": "skill-versatility",
+          "name": "Skill Versatility"
+        }
+      ],
       "languages": [
         "common",
         "one-extra"
-      ]
+      ],
+      "abilityBonuses": {
+        "cha": 2
+      }
     },
     {
       "id": "halfling",
       "name": "Halfling",
       "size": "small",
       "speed": 25,
-      "traits": [],
+      "traits": [
+        {
+          "id": "lucky",
+          "name": "Lucky"
+        },
+        {
+          "id": "brave",
+          "name": "Brave"
+        },
+        {
+          "id": "halfling-nimbleness",
+          "name": "Halfling Nimbleness"
+        }
+      ],
       "languages": [
         "common",
         "one-extra"
-      ]
+      ],
+      "abilityBonuses": {
+        "dex": 2
+      }
     },
     {
       "id": "half-orc",
       "name": "Half-Orc",
       "size": "medium",
       "speed": 30,
-      "traits": [],
+      "traits": [
+        {
+          "id": "darkvision",
+          "name": "Darkvision"
+        },
+        {
+          "id": "menacing",
+          "name": "Menacing"
+        },
+        {
+          "id": "relentless-endurance",
+          "name": "Relentless Endurance"
+        },
+        {
+          "id": "savage-attacks",
+          "name": "Savage Attacks"
+        }
+      ],
       "languages": [
         "common",
         "one-extra"
-      ]
+      ],
+      "abilityBonuses": {
+        "str": 2,
+        "con": 1
+      }
     },
     {
       "id": "human",
       "name": "Human",
       "size": "medium",
       "speed": 30,
-      "traits": [],
+      "traits": [
+        {
+          "id": "versatile-ability-increase",
+          "name": "Versatile Ability Increase"
+        },
+        {
+          "id": "extra-language",
+          "name": "Extra Language"
+        }
+      ],
       "languages": [
         "common",
         "one-extra"
-      ]
+      ],
+      "abilityBonuses": {
+        "str": 1,
+        "dex": 1,
+        "con": 1,
+        "int": 1,
+        "wis": 1,
+        "cha": 1
+      }
     },
     {
       "id": "tiefling",
       "name": "Tiefling",
       "size": "medium",
       "speed": 30,
-      "traits": [],
+      "traits": [
+        {
+          "id": "darkvision",
+          "name": "Darkvision"
+        },
+        {
+          "id": "hellish-resistance",
+          "name": "Hellish Resistance"
+        },
+        {
+          "id": "infernal-legacy",
+          "name": "Infernal Legacy"
+        }
+      ],
       "languages": [
         "common",
         "one-extra"
-      ]
+      ],
+      "abilityBonuses": {
+        "int": 1,
+        "cha": 2
+      }
     }
   ],
   "backgrounds": [
     {
       "id": "acolyte",
       "name": "acolyte",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "insight",
+        "religion"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-acolyte"
     },
     {
       "id": "charlatan",
       "name": "charlatan",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "deception",
+        "sleight-of-hand"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-charlatan"
     },
     {
       "id": "criminal",
       "name": "criminal",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "deception",
+        "stealth"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-criminal"
     },
     {
       "id": "entertainer",
       "name": "entertainer",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "acrobatics",
+        "performance"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-entertainer"
     },
     {
       "id": "folk-hero",
       "name": "folk-hero",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "animal-handling",
+        "survival"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-folk-hero"
     },
     {
       "id": "guild-artisan",
       "name": "guild-artisan",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "insight",
+        "persuasion"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-guild-artisan"
     },
     {
       "id": "hermit",
       "name": "hermit",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "medicine",
+        "religion"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-hermit"
     },
     {
       "id": "noble",
       "name": "noble",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "history",
+        "persuasion"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-noble"
     },
     {
       "id": "outlander",
       "name": "outlander",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "athletics",
+        "survival"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-outlander"
     },
     {
       "id": "sage",
       "name": "sage",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "arcana",
+        "history"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-sage"
     },
     {
       "id": "sailor",
       "name": "sailor",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "athletics",
+        "perception"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-sailor"
     },
     {
       "id": "soldier",
       "name": "soldier",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "athletics",
+        "intimidation"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-soldier"
     },
     {
       "id": "urchin",
       "name": "urchin",
-      "skillProficiencies": [],
+      "skillProficiencies": [
+        "sleight-of-hand",
+        "stealth"
+      ],
       "toolProficiencies": [],
-      "startingEquipment": []
+      "startingEquipment": [],
+      "featureId": "background-feature-urchin"
     }
   ],
   "feats": [
@@ -1099,6 +2206,206 @@
       "castingTime": "1 action",
       "duration": "Instantaneous",
       "description": "Original game spell; configure effects and scaling in the spell editor."
+    },
+    {
+      "id": "arcane-bolt",
+      "name": "Arcane Bolt",
+      "level": 0,
+      "school": "evocation",
+      "damage": "1d8",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "healing-word",
+      "name": "Healing Word",
+      "level": 1,
+      "school": "evocation",
+      "damage": "1d4",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "frost-ward",
+      "name": "Frost Ward",
+      "level": 1,
+      "school": "abjuration",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "thorn-snare",
+      "name": "Thorn Snare",
+      "level": 1,
+      "school": "conjuration",
+      "damage": "1d6",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "shadow-dagger",
+      "name": "Shadow Dagger",
+      "level": 2,
+      "school": "illusion",
+      "damage": "2d6",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "thunder-step",
+      "name": "Thunder Step",
+      "level": 3,
+      "school": "conjuration",
+      "damage": "3d10",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "radiant-lance",
+      "name": "Radiant Lance",
+      "level": 2,
+      "school": "evocation",
+      "damage": "2d8",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "spirit-guard",
+      "name": "Spirit Guard",
+      "level": 2,
+      "school": "abjuration",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "arcane-prison",
+      "name": "Arcane Prison",
+      "level": 4,
+      "school": "conjuration",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "meteor-shard",
+      "name": "Meteor Shard",
+      "level": 5,
+      "school": "evocation",
+      "damage": "6d6",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "dream-walk",
+      "name": "Dream Walk",
+      "level": 3,
+      "school": "illusion",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "void-chain",
+      "name": "Void Chain",
+      "level": 4,
+      "school": "necromancy",
+      "damage": "4d8",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "life-bloom",
+      "name": "Life Bloom",
+      "level": 3,
+      "school": "evocation",
+      "damage": "3d8",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "starfall",
+      "name": "Starfall",
+      "level": 6,
+      "school": "evocation",
+      "damage": "8d6",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "time-fracture",
+      "name": "Time Fracture",
+      "level": 6,
+      "school": "transmutation",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "dragonfire",
+      "name": "Dragonfire",
+      "level": 7,
+      "school": "evocation",
+      "damage": "10d6",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "celestial-aegis",
+      "name": "Celestial Aegis",
+      "level": 5,
+      "school": "abjuration",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "eclipse-gate",
+      "name": "Eclipse Gate",
+      "level": 7,
+      "school": "conjuration",
+      "damage": "—",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "worldroot-restoration",
+      "name": "Worldroot Restoration",
+      "level": 8,
+      "school": "evocation",
+      "damage": "8d8",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
+    },
+    {
+      "id": "astral-tempest",
+      "name": "Astral Tempest",
+      "level": 9,
+      "school": "evocation",
+      "damage": "12d8",
+      "castingTime": "1 action",
+      "duration": "Instantaneous",
+      "description": "Original Dragon Warrior Studio spell. Its effects and scaling are implemented by game data."
     }
   ],
   "monsters": [
@@ -1371,6 +2678,286 @@
       ],
       "xp": 3000,
       "source": "Original Dragon Warrior Studio creature"
+    },
+    {
+      "id": "gloom-bat",
+      "name": "Gloom Bat",
+      "size": "medium",
+      "type": "original-fantasy",
+      "hp": 12,
+      "ac": 12,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 1,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 2,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 200,
+      "source": "Dragon Warrior Studio original creature"
+    },
+    {
+      "id": "marsh-hag",
+      "name": "Marsh Hag",
+      "size": "medium",
+      "type": "original-fantasy",
+      "hp": 46,
+      "ac": 14,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 3,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 3,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 600,
+      "source": "Dragon Warrior Studio original creature"
+    },
+    {
+      "id": "granite-guard",
+      "name": "Granite Guard",
+      "size": "medium",
+      "type": "original-fantasy",
+      "hp": 68,
+      "ac": 18,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 4,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 7,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 800,
+      "source": "Dragon Warrior Studio original creature"
+    },
+    {
+      "id": "ember-sprite",
+      "name": "Ember Sprite",
+      "size": "medium",
+      "type": "original-fantasy",
+      "hp": 18,
+      "ac": 13,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 2,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 4,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 400,
+      "source": "Dragon Warrior Studio original creature"
+    },
+    {
+      "id": "frost-warg",
+      "name": "Frost Warg",
+      "size": "medium",
+      "type": "original-fantasy",
+      "hp": 55,
+      "ac": 14,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 4,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 5,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 800,
+      "source": "Dragon Warrior Studio original creature"
+    },
+    {
+      "id": "dune-reaver",
+      "name": "Dune Reaver",
+      "size": "medium",
+      "type": "original-fantasy",
+      "hp": 72,
+      "ac": 15,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 5,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 6,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 1000,
+      "source": "Dragon Warrior Studio original creature"
+    },
+    {
+      "id": "storm-oracle",
+      "name": "Storm Oracle",
+      "size": "medium",
+      "type": "original-fantasy",
+      "hp": 88,
+      "ac": 15,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 6,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 4,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 1200,
+      "source": "Dragon Warrior Studio original creature"
+    },
+    {
+      "id": "hollow-mimic",
+      "name": "Hollow Mimic",
+      "size": "medium",
+      "type": "original-fantasy",
+      "hp": 60,
+      "ac": 14,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 4,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 3,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 800,
+      "source": "Dragon Warrior Studio original creature"
+    },
+    {
+      "id": "rift-drake",
+      "name": "Rift Drake",
+      "size": "large",
+      "type": "original-fantasy",
+      "hp": 160,
+      "ac": 17,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 9,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 8,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 1800,
+      "source": "Dragon Warrior Studio original creature"
+    },
+    {
+      "id": "eclipse-archon",
+      "name": "Eclipse Archon",
+      "size": "large",
+      "type": "original-fantasy",
+      "hp": 360,
+      "ac": 20,
+      "speed": 30,
+      "abilityScores": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 10,
+        "wis": 12,
+        "cha": 10
+      },
+      "challengeRating": 15,
+      "attacks": [
+        {
+          "name": "Rend",
+          "attackBonus": 11,
+          "damage": "2d6+3",
+          "damageType": "slashing"
+        }
+      ],
+      "xp": 3000,
+      "source": "Dragon Warrior Studio original creature"
     }
   ],
   "arpgClasses": [
