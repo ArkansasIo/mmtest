@@ -4,6 +4,8 @@ on:
     paths:
       - "editor/data-bridge.js"
       - "engine/script-runtime.js"
+      - "engine/project-settings.js"
+      - "tests/project-settings.test.cjs"
       - "engine/runtime.js"
       - "engine/environment-runtime.js"
       - "editor/editor.js"
@@ -27,6 +29,8 @@ on:
       - ".github/workflows/test-data-bridge.yml"
   pull_request:
     paths:
+      - "engine/project-settings.js"
+      - "tests/project-settings.test.cjs"
       - "editor/data-bridge.js"
       - "engine/script-runtime.js"
       - "editor/script-ide.js"
