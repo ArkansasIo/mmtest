@@ -86,3 +86,10 @@ The browser IDE now includes dedicated ARPG authoring workspaces under the **ARP
 ## Dragon Warrior Script (DWS)
 
 Dragon Warrior Studio includes a first-party, sandboxed, object-oriented scripting language inspired by Java, JavaScript and Lua. DWS provides classes, constructors, methods, inheritance, variables, functions, arrays, objects, conditionals, loops, math helpers and engine lifecycle callbacks. Open the **Script IDE** editor tab or **Scripting** menu to create, save, run and step through scripts. Its initial engine bindings include logging, Vector2, scene object spawning and lookup. Scripts execute in a restricted interpreter with an instruction budget rather than unrestricted JavaScript evaluation. See [the DWS language guide](docs/DRAGON_WARRIOR_SCRIPT.md) for syntax, API and current limitations.
+
+
+## RPG Maker-style editor and environment systems
+
+The browser editor includes an RPG Maker-inspired authoring suite with a tile map editor, map properties, event pages and triggers, event command lists, common events, switches, variables, and database editors for actors, classes, skills, items, weapons, armor, enemies, troops, states, animations, and tilesets. The Environment workspace configures weather, world clock, lighting profiles, map regions, trigger zones, and transfer points.
+
+The in-game `DWEngine.Environment2D` runtime supports world time, weather, switches, numeric variables, conditional event pages, message/transfer/tint/heal/interaction commands, and trigger-zone enter/exit events. Attach it to a `Scene2D` with `scene.setEnvironment(environment)`; scene updates advance the environment. Project authoring data is saved locally and can be exported/imported as JSON. This is an RPG Maker-inspired foundation, not a claim of full RPG Maker MV/MZ compatibility or a complete game compiler.
