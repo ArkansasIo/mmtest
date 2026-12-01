@@ -1,0 +1,21 @@
+# Dragon Warrior Studio — Workbench Guide
+
+## Workspace pages
+The editor adds a page bar below the main menus. The Scene page returns to the original 2D scene editor. Other pages open focused workspaces:
+
+- Welcome: launchpad for editor workspaces.
+- World Map and Town & Dungeon: 16 × 10 terrain painting workspace.
+- UI Layout: create and edit HUD/menu/dialogue layout elements.
+- Database: structured record browser.
+- Items & Equipment, Spells & Magic, Monsters & Zones, Shops & Chests, Dialogue, Quests, Battle Events: create, edit, search, and delete structured game records.
+- Animation and Audio: basic project record authoring.
+- Build & Export: basic validation and JSON export.
+
+## Menus and tool windows
+Additional Project, Create, Game Data, Editors, Tools, Window, Build, and Help menus provide shortcuts to pages, data tools, and floating windows. Floating windows can be dragged and closed. The existing File/Edit/Scene/Tools/Window/Help menus remain available.
+
+## Data storage
+Workbench data is stored in browser localStorage under `dw-workbench-data-v1`, separately from the original scene project save. Use Build & Export to download all workbench data as JSON. Data can be imported from a JSON object containing arrays keyed by dataset name.
+
+## Current scope and limitations
+This is a browser-based authoring workbench foundation. The map painter and record editors store project data locally and export JSON. They are not yet wired to native formats for each upstream editor, and the Build page performs basic validation rather than compiling a complete game. Native desktop/mobile builds, controller mapping, audio playback, animation playback, and full runtime game-data adapters remain future integration work.
