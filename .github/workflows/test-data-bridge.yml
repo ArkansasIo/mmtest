@@ -2,6 +2,7 @@ name: Test data bridge
 on:
   push:
     paths:
+      - "editor/dragonwarrior-text-editor.js"
       - "projects/**"
       - "tests/dnd5e-ai.test.cjs"
       - "tests/dragonwarrior-adapter.test.cjs"
@@ -38,6 +39,7 @@ on:
       - ".github/workflows/test-data-bridge.yml"
   pull_request:
     paths:
+      - "editor/dragonwarrior-text-editor.js"
       - "engine/environment-runtime.js"
       - "engine/runtime.js"
       - "editor/workbench.js"
