@@ -1,0 +1,25 @@
+{
+  "shops": [
+    {
+      "id": "oakheart-general",
+      "name": "Oakheart General Store",
+      "inventory": [
+        {
+          "itemId": "healing-herb",
+          "stock": 8,
+          "price": 8
+        },
+        {
+          "itemId": "bronze-sword",
+          "stock": 2,
+          "price": 60
+        },
+        {
+          "itemId": "oak-shield",
+          "stock": 2,
+          "price": 45
+        }
+      ]
+    }
+  ]
+}
