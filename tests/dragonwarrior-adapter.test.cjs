@@ -37,5 +37,5 @@ test('authorized local image imports are persisted and loaded into the runtime A
  const {adapter,loaded}=harness();
  const image={name:'hero.png',type:'image/png',size:128};
  const report=await adapter.importFiles([image]);
- assert.equal(report.assets.length,1);assert.equal(adapter.assets().length,1);assert.equal(loaded.length,1);assert.match(loaded[0].src,/data:image\\/png;base64/);
+ assert.equal(report.assets.length,1);assert.equal(adapter.assets().length,1);assert.equal(loaded.length,1);assert.ok(loaded[0].src.includes('data:image/png;base64'));
 });
