@@ -55,3 +55,22 @@ Use the **ARPG** menu to open a system directly, or **ARPG Editors** to open its
 Each system has schema-specific fields and supports create, edit, delete, filter, JSON import, and JSON export. **Export All ARPG** downloads the complete ARPG authoring database. The suite stores its records in browser localStorage under `dw-arpg-suite-v1`, separately from the existing scene project and workbench databases. **Validate ARPG Data** checks missing names/IDs and duplicate IDs across all systems.
 
 These workspaces establish the ARPG content-authoring layer. They do not claim that every field or mechanic is already consumed by the 2D runtime, that combat simulations are complete, or that a production game build is generated. Runtime adapters, encounter execution, balance simulation, and native platform packaging require further implementation.
+
+
+## RPG Maker systems
+
+Open the **RPG Maker** page from the editor page bar. Its workspaces include:
+
+- **Map Editor:** create maps, change map dimensions, paint terrain tiles, and manage map event entries.
+- **Event Editor:** create event pages, select action/player-touch/event-touch/autorun/parallel triggers, add switch or variable conditions, and author JSON command lists.
+- **Database:** actors, classes, skills, items, weapons, armor, enemies, troops, states, animations, and tilesets.
+- **Switches / Variables:** define named project flags and numeric variables for event logic.
+- **Common Events:** store reusable command lists.
+- **Environment:** configure world weather, day length, time scale, lighting profiles, regions, trigger zones, and map transfer points.
+- **Floating editor windows:** edit map properties, event data, database records, and preview the environment monitor. Windows can be dragged and resized by viewport constraints.
+
+The project is saved in browser storage under `dw-rpg-maker-project-v1`; use Export Project / Import Project to move it between browsers or source-control it as JSON.
+
+## In-game environment runtime
+
+`engine/environment-runtime.js` exposes `DWEngine.Environment2D` and `DWEnvironment.create(options)`. Attach an instance to a scene using `scene.setEnvironment(environment)`. `Scene2D.update(dt)` advances the clock and zone triggers. Event pages can be invoked with `environment.interact(eventId)`; commands are restricted to the documented switch, variable, message, weather, tint, transfer, heal, and interaction types. This is a new RPG Maker-inspired runtime layer, not full RPG Maker MV/MZ compatibility. The current visual map editor stores tile indices and terrain categories; full sprite-sheet autotiling, collision painting, pathfinding, and battle scene execution remain future integration work.
