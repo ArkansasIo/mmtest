@@ -84,11 +84,11 @@ Open **DragonWarriorJS Import** in the editor and select JSON/image files from a
 - Tiled JSON maps (including maps whose filename is not descriptive), overworld/cave/castle map files.
 - `enemies.json`, `equipment.json`, territory/zone JSON.
 - `enemyAtlas.json`, tileset and atlas metadata.
-- User-selected image files, cataloged locally for manual mapping.
+- User-selected image files, stored as browser-local IndexedDB blobs, previewed in the Asset Browser and assignable to scene sprites for Play mode.
 
 The adapter imports selected files only. It does not download the upstream repository, extract proprietary assets, or grant redistribution rights. Check upstream rights before publishing any imported media.
 
-An original placeholder sprite atlas is included at `assets/original-rpg-sprite-atlas.svg`. It is newly authored and is not a DragonWarriorJS rip.
+An original placeholder sprite atlas is included at `assets/original-rpg-sprite-atlas.svg`, with separate hero, slime, drake, chest, tree, house, sword and potion SVG sprites under `assets/sprites/`. These are newly authored and are not DragonWarriorJS rips.
 
 ## Runtime APIs
 
