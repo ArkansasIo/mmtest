@@ -5,7 +5,7 @@
     "ruleset": "Dungeons & Dragons 5e System Reference Document 5.1",
     "license": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/",
-    "notice": "SRD 5.1 mechanics and game concepts are used under CC BY 4.0. Original Dragon Warrior Studio setting, descriptions, creatures and assets are separate original content."
+    "notice": "This work includes material from the System Reference Document 5.1 (SRD 5.1) by Wizards of the Coast LLC, available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Original Dragon Warrior Studio content is identified separately."
   },
   "ruleset": {
     "id": "dnd5e-srd-5.1-compatible",
@@ -6490,5 +6490,97 @@
       "relic",
       "artifact"
     ]
-  }
+  },
+  "skills": [
+    {
+      "id": "acrobatics",
+      "ability": "dex",
+      "name": "Acrobatics"
+    },
+    {
+      "id": "animal-handling",
+      "ability": "wis",
+      "name": "Animal Handling"
+    },
+    {
+      "id": "arcana",
+      "ability": "int",
+      "name": "Arcana"
+    },
+    {
+      "id": "athletics",
+      "ability": "str",
+      "name": "Athletics"
+    },
+    {
+      "id": "deception",
+      "ability": "cha",
+      "name": "Deception"
+    },
+    {
+      "id": "history",
+      "ability": "int",
+      "name": "History"
+    },
+    {
+      "id": "insight",
+      "ability": "wis",
+      "name": "Insight"
+    },
+    {
+      "id": "intimidation",
+      "ability": "cha",
+      "name": "Intimidation"
+    },
+    {
+      "id": "investigation",
+      "ability": "int",
+      "name": "Investigation"
+    },
+    {
+      "id": "medicine",
+      "ability": "wis",
+      "name": "Medicine"
+    },
+    {
+      "id": "nature",
+      "ability": "int",
+      "name": "Nature"
+    },
+    {
+      "id": "perception",
+      "ability": "wis",
+      "name": "Perception"
+    },
+    {
+      "id": "performance",
+      "ability": "cha",
+      "name": "Performance"
+    },
+    {
+      "id": "persuasion",
+      "ability": "cha",
+      "name": "Persuasion"
+    },
+    {
+      "id": "religion",
+      "ability": "int",
+      "name": "Religion"
+    },
+    {
+      "id": "sleight-of-hand",
+      "ability": "dex",
+      "name": "Sleight Of Hand"
+    },
+    {
+      "id": "stealth",
+      "ability": "dex",
+      "name": "Stealth"
+    },
+    {
+      "id": "survival",
+      "ability": "wis",
+      "name": "Survival"
+    }
+  ]
 }
