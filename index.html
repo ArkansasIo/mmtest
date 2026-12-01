@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151923">
+  <title>Dragon Warrior Studio — 2D Engine</title>
+  <link rel="stylesheet" href="./editor/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">DW</span><span><b>DRAGON WARRIOR</b><small>2D STUDIO · ENGINE IDE</small></span></a>
+    <nav class="menubar" aria-label="Main menu">
+      <div class="menu-wrap"><button class="menu-button" data-menu="file">File</button><div class="dropdown" id="menu-file"><button data-action="new">New Project <kbd>Ctrl+N</kbd></button><button data-action="open">Open Project…</button><button data-action="save">Save Project <kbd>Ctrl+S</kbd></button><button data-action="export">Export Project JSON</button><button data-action="import">Import Project JSON</button></div></div>
+      <div class="menu-wrap"><button class="menu-button" data-menu="edit">Edit</button><div class="dropdown" id="menu-edit"><button data-action="undo">Undo <kbd>Ctrl+Z</kbd></button><button data-action="redo">Redo <kbd>Ctrl+Y</kbd></button><button data-action="duplicate">Duplicate Selection</button><button data-action="delete">Delete Selection <kbd>Del</kbd></button></div></div>
+      <div class="menu-wrap"><button class="menu-button" data-menu="scene">Scene</button><div class="dropdown" id="menu-scene"><button data-action="new-scene">New Scene</button><button data-action="add-object">Add Sprite Object</button><button data-action="add-tile">Add Tile</button><button data-action="clear-scene">Clear Scene</button></div></div>
+      <div class="menu-wrap"><button class="menu-button" data-menu="tools">Tools</button><div class="dropdown" id="menu-tools"><button data-tool="select">Select Tool <kbd>V</kbd></button><button data-tool="move">Move Tool <kbd>W</kbd></button><button data-tool="tile">Tile Brush <kbd>B</kbd></button><button data-tool="eraser">Eraser <kbd>E</kbd></button><button data-action="toggle-grid">Toggle Grid</button></div></div>
+      <div class="menu-wrap"><button class="menu-button" data-menu="window">Window</button><div class="dropdown" id="menu-window"><button data-panel="hierarchy">Hierarchy</button><button data-panel="inspector">Inspector</button><button data-panel="assets">Asset Browser</button><button data-panel="tiles">Tile Palette</button><button data-panel="timeline">Animation Timeline</button><button data-panel="console">Console</button></div></div>
+      <div class="menu-wrap"><button class="menu-button" data-menu="help">Help</button><div class="dropdown" id="menu-help"><button data-action="shortcuts">Keyboard Shortcuts</button><button data-action="about">About Dragon Warrior Studio</button></div></div>
+    </nav>
+    <div class="top-actions"><span class="save-state" id="save-state">All changes saved</span><button class="icon-button" id="save-btn" title="Save (Ctrl+S)">▣</button><button class="play-button" id="play-btn">▶ Play</button></div>
+  </header>
+  <div class="toolbar">
+    <div class="tool-group"><button class="tool active" data-tool="select" title="Select (V)">↖</button><button class="tool" data-tool="move" title="Move (W)">✥</button><button class="tool" data-tool="tile" title="Tile brush (B)">▦</button><button class="tool" data-tool="eraser" title="Eraser (E)">⌫</button></div>
+    <div class="tool-group"><button class="small-button" data-action="undo">↶</button><button class="small-button" data-action="redo">↷</button><span class="separator"></span><button class="small-button" data-action="toggle-grid">Grid <span id="grid-state">On</span></button><button class="small-button" data-action="zoom-out">−</button><span id="zoom-label">100%</span><button class="small-button" data-action="zoom-in">+</button></div>
+    <div class="toolbar-spacer"></div><span class="scene-label">SCENE</span><select id="scene-select" aria-label="Current scene"><option value="Overworld">Overworld</option></select><button class="small-button" data-action="new-scene">＋ Scene</button>
+  </div>
+  <main class="workspace">
+    <aside class="panel left-panel" id="hierarchy-panel">
+      <div class="panel-heading"><span>HIERARCHY</span><div><button class="tiny" data-action="add-object">＋</button><button class="tiny" data-panel="hierarchy">⌄</button></div></div>
+      <div class="tree-root"><span>▾</span> <b id="hierarchy-scene">Overworld</b></div>
+      <div id="hierarchy-list" class="hierarchy-list"></div>
+      <div class="panel-footer"><span id="object-count">0 objects</span><button class="text-button" data-action="add-object">＋ Add Object</button></div>
+    </aside>
+    <section class="center-stage">
+      <div class="view-tabs"><button class="view-tab active" data-view="scene">Scene</button><button class="view-tab" data-view="game">Game</button><span class="view-hint" id="view-hint">2D Scene View · Orthographic</span><button class="small-button" data-action="focus">Focus</button></div>
+      <div class="canvas-wrap" id="canvas-wrap"><canvas id="scene-canvas" width="960" height="640" aria-label="2D scene editor canvas"></canvas><div class="canvas-overlay" id="canvas-overlay">SCENE VIEW</div></div>
+      <div class="statusbar"><span id="cursor-pos">X: 0 · Y: 0</span><span id="selection-status">No selection</span><span>960 × 640</span><span class="status-spacer"></span><span>2D · PIXEL GRID</span></div>
+      <section class="timeline-panel" id="timeline-panel"><div class="panel-heading"><span>ANIMATION TIMELINE</span><div><button class="tiny" id="add-frame">＋ Frame</button><button class="tiny" data-panel="timeline">⌄</button></div></div><div class="timeline-content"><div class="track-label">Sprite Track</div><div class="frames" id="frames"></div><div class="timeline-controls"><button class="tiny" id="prev-frame">◀</button><span id="frame-label">Frame 1 / 4</span><button class="tiny" id="next-frame">▶</button><label>FPS <input id="fps" type="number" min="1" max="60" value="8"></label></div></div></section>
+    </section>
+    <aside class="panel right-panel" id="inspector-panel">
+      <div class="panel-heading"><span>INSPECTOR</span><button class="tiny" data-panel="inspector">⌄</button></div>
+      <div id="inspector-content" class="inspector-content"><div class="empty-state">Select an object in the scene or hierarchy to edit its properties.</div></div>
+      <div class="panel-heading section-heading"><span>PROJECT SETTINGS</span></div>
+      <div class="settings-block"><label>Project Name<input id="project-name" value="My Dragon Warrior Game"></label><label>Resolution<select id="resolution"><option>960 × 640</option><option>640 × 480</option><option>1280 × 720</option><option>320 × 240</option></select></label><label>Tile Size<select id="tile-size"><option>32</option><option>16</option><option>24</option><option>48</option></select></label></div>
+    </aside>
+  </main>
+  <section class="bottom-dock">
+    <div class="dock-tabs"><button class="dock-tab active" data-dock="assets">ASSET BROWSER</button><button class="dock-tab" data-dock="tiles">TILE PALETTE</button><button class="dock-tab" data-dock="console">CONSOLE</button><span class="dock-spacer"></span><button class="tiny" data-panel="assets">⌃</button></div>
+    <div class="dock-content" id="dock-assets"><div class="asset-toolbar"><span>Assets /</span><button class="small-button" id="import-asset">＋ Import Asset</button><input id="asset-search" placeholder="Search assets…" type="search"></div><div class="asset-grid" id="asset-grid"></div></div>
+    <div class="dock-content hidden" id="dock-tiles"><div class="asset-toolbar"><span>Tile Palette · 32 × 32</span><span class="muted">Select a tile, then paint on the scene</span></div><div class="tile-palette" id="tile-palette"></div></div>
+    <div class="dock-content hidden" id="dock-console"><div class="console-lines" id="console-lines"><p><span class="console-time">[Studio]</span> Dragon Warrior 2D Studio initialized.</p><p><span class="console-time">[Ready]</span> Create a scene, add objects, or paint tiles.</p></div></div>
+  </section>
+  <input type="file" id="project-file" accept=".json,application/json" hidden><input type="file" id="asset-file" accept="image/*" multiple hidden>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="modal"><div class="modal"><div class="modal-head"><b id="modal-title">Dialog</b><button id="modal-close">×</button></div><div id="modal-body"></div></div></div>
+</div>
+<script src="./editor/editor.js"></script>
+</body></html>
