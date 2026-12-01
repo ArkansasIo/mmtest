@@ -17,7 +17,7 @@ function normalizeMap(file,obj){
   return {...common,width:lw,height:lh,data:layer.data.map(v=>Number(v)||0)};
  });
  const objects=layers.filter(x=>x.type==='objectgroup').flatMap(x=>x.objects||[]),collision=layers.find(x=>/collision/i.test(x.name)),territory=layers.find(x=>/enemy.?territory|monster.?zone/i.test(x.name));
- return {id:'dwjs-'+String(file).split('/').pop().split('.').slice(0,-1).join('.').toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:obj.name||file,kind:/cave|dungeon|castle/i.test(file)?'dungeon':'overworld',source:'DragonWarriorJS authorized local import',width,height,tileWidth:Number(obj.tilewidth||obj.tileSize)||16,tileHeight:Number(obj.tileheight||obj.tileSize)||16,orientation:obj.orientation||'orthogonal',layers,objects,collision:collision?.data||[],enemyTerritory:territory?.data||[],tilesets:obj.tilesets||[],properties:obj.properties||[]};
+ return {id:'dwjs-'+String(file).split('/').pop().split('.').slice(0,-1).join('.').toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:obj.name||file,kind:/cave|dungeon|castle/i.test(file)?'dungeon':'overworld',source:'DragonWarriorJS authorized local import',width,height,tileWidth:Number(obj.tilewidth||obj.tileSize)||16,tileHeight:Number(obj.tileheight||obj.tileSize)||16,orientation:obj.orientation||'orthogonal',layers,objects,collision:collision?.data||[],enemyTerritory:territory?.data||[],tilesets:obj.tilesets||[],properties:obj.properties||[],logicFile:obj.logicFile||null,backgroundColor:obj.backgroundcolor||obj.backgroundColor||null};
 }
 function detect(file,obj){
  const n=file.toLowerCase();
@@ -25,6 +25,7 @@ function detect(file,obj){
  if(n.includes('map')||n.includes('overworld')||n.includes('cave')||n.includes('castle')||n.includes('tiled')||Array.isArray(obj.layers))return {kind:'maps',value:normalizeMap(file,obj)};
  if(n.includes('equipment')||n.includes('item'))return {kind:'items',value:Array.isArray(obj)?obj:(obj.equipment||obj.items||Object.values(obj))};
  if(n.includes('shop'))return {kind:'shops',value:Array.isArray(obj)?obj:(obj.shops||Object.values(obj))};
+ if(n.includes('chest')||n.includes('treasure'))return {kind:'chests',value:Array.isArray(obj)?obj:(obj.chests||obj.treasures||Object.values(obj))};
  if(n.includes('text')||n.includes('dialog'))return {kind:'dialogues',value:Array.isArray(obj)?obj:(obj.dialogues||obj.text||Object.values(obj))};
  if(n.includes('enemyatlas')||n.includes('tileset')||n.includes('atlas'))return {kind:'assetMetadata',value:obj};
  if(n.includes('enemy')||n.includes('enemi')||n.includes('monster'))return {kind:'monsters',value:Array.isArray(obj)?obj:(obj.enemies||obj.monsters||Object.values(obj))};
