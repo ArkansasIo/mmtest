@@ -56,7 +56,7 @@ function validate(db){
  (db.shops||[]).forEach(s=>s.inventory.forEach(x=>{if(!items.has(x.itemId))errors.push('Shop '+s.id+' references missing item '+x.itemId)}));
  return errors;
 }
-function load
+function load(){try{return JSON.parse(localStorage.getItem(STORAGE)||'null')||base()}catch{return base()}}
 function syncWorkbench(w){
  const previous=load();
  const input={...previous,items:w.items??w.equipment??previous.items,spells:w.spells??previous.spells,monsters:w.monsters??previous.monsters,monsterZones:w.zones??w.monsterZones??previous.monsterZones,shops:w.shops??previous.shops,chests:w.chests??previous.chests,dialogues:w.dialogue??w.dialogues??previous.dialogues,maps:w.maps??previous.maps};
