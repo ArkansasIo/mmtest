@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "editor/data-bridge.js"
+      - "editor/workbench.js"
       - "tests/data-bridge.test.cjs"
       - ".github/workflows/test-data-bridge.yml"
   pull_request:
