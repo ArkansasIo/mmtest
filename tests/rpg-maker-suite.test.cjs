@@ -80,3 +80,14 @@ test('RPG Maker suite exposes map, event, database and environment tools', () =>
     assert.ok(suite.includes(feature), 'missing feature ' + feature);
   }
 });
+
+test('project data arrays are keyed by each group data key, not its menu label', () => {
+  const groups = vm.runInNewContext('(' + suite.match(/const groups=(\{.*?\});/)[1] + ')');
+  assert.ok(suite.includes('const types=Object.values(groups).map(g=>g[0])'));
+  assert.equal(groups.Map[0], 'maps');
+  assert.equal(groups.Environment[0], 'environment');
+  // An empty saved environment list must still receive the default world environment.
+  assert.ok(suite.includes('data.environment=data.environment.length?data.environment:['));
+  // Menu labels (e.g. "Map") and data keys (e.g. "maps") must route to the same editor.
+  assert.ok(suite.includes('k=dataKey(current);if(k===\'maps\')renderMap(host)'));
+});
