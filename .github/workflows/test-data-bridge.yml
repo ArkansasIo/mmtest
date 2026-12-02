@@ -1,4 +1,5 @@
 name: Test data bridge
+# Sprite atlas and tilemap renderer regression coverage
 on:
   push:
     paths:
