@@ -13,7 +13,7 @@ function serialize(scene){
  });
  const tilemaps=scene.tilemaps.map(m=>{
   if(!Number.isInteger(m.width)||!Number.isInteger(m.height)||m.width<1||m.height<1||m.width*m.height>MAX_TILES)throw new RangeError('Invalid or oversized tilemap');
-  return {width:m.width,height:m.height,tileSize:finite(m.tileSize,32),tilesetConfig:cloneJSON(m.tilesetConfig||{},'Tileset config'),layers:(m.layers||[]).map(l=>({name:String(l.name||'Layer'),tiles:Array.from(l.tiles||[]),visible:l.visible!==false,opacity:finite(l.opacity,1)}))};
+  return {width:m.width,height:m.height,tileSize:finite(m.tileSize,32),tilesetSrc:m.tilesetSrc??null,tilesetConfig:cloneJSON(m.tilesetConfig||{},'Tileset config'),layers:(m.layers||[]).map(l=>({name:String(l.name||'Layer'),tiles:Array.from(l.tiles||[]),visible:l.visible!==false,opacity:finite(l.opacity,1)}))};
  });
  return {format:FORMAT,version:VERSION,name:String(scene.name||'Scene'),entities,tilemaps,environment:scene.environment?.toJSON?cloneJSON(scene.environment.toJSON(),'Environment'):null};
 }
@@ -40,7 +40,7 @@ function deserialize(data,options={}){
  }
  for(const raw of data.tilemaps){
   if(!raw||!Number.isInteger(raw.width)||!Number.isInteger(raw.height)||raw.width<1||raw.height<1||raw.width*raw.height>MAX_TILES)throw new RangeError('Invalid or oversized tilemap');
-  const map=new E.TileMap(raw.width,raw.height,finite(raw.tileSize,32));map.tilesetConfig={...map.tilesetConfig,...(raw.tilesetConfig||{})};
+  const map=new E.TileMap(raw.width,raw.height,finite(raw.tileSize,32));map.tilesetSrc=raw.tilesetSrc==null?null:String(raw.tilesetSrc);map.tilesetConfig={...map.tilesetConfig,...(raw.tilesetConfig||{})};
   for(const layer of raw.layers||[]){
    if(!Array.isArray(layer.tiles)||layer.tiles.length!==raw.width*raw.height)throw new TypeError('Tile layer size does not match map dimensions');
    const target=map.addLayer(String(layer.name||'Layer'));target.tiles=layer.tiles.map(v=>finite(v,-1));target.visible=layer.visible!==false;target.opacity=Math.max(0,Math.min(1,finite(layer.opacity,1)));
