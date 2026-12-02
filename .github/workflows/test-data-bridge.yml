@@ -20,6 +20,7 @@ on:
       - "engine/runtime.js"
       - "engine/scene-serialization.js"
       - "tests/scene-serialization.test.cjs"
+      - "tests/editor-scene-io.test.cjs"
       - "engine/environment-runtime.js"
       - "editor/editor.js"
       - "editor/rpg-maker-suite.js"
