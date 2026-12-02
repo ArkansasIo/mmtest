@@ -66,3 +66,15 @@ test('Animation2D advances frames and stops on the final non-looping frame', () 
   assert.equal(animation.current.x, 16);
   assert.equal(animation.playing, false);
 });
+
+test('sprite animation can be attached to an entity and advanced by scene updates', () => {
+  const { E } = setup();
+  const scene = new E.Scene2D('Animation');
+  const entity = new E.Entity2D({ id: 'animated' });
+  const animation = new E.Animation2D([{ x: 0 }, { x: 32 }], 4, true);
+  animation.play();
+  entity.addComponent(animation);
+  scene.add(entity);
+  scene.update(0.25);
+  assert.equal(entity.getComponent(E.Animation2D).current.x, 32);
+});
