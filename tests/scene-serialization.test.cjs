@@ -57,3 +57,23 @@ test('restored scripts receive a per-entity runtime API',()=>{
   restored.update(.016);
   assert.deepEqual(Array.from(restored.find('npc').components[0].interpreter.output),['123']);
 });
+
+test('round-trips sprite source rectangles, animation frames and tileset settings',()=>{
+  const w=runtime(),E=w.DWEngine,scene=new E.Scene2D('Animated Field');
+  const hero=new E.Entity2D({id:'animated-hero',name:'Hero',width:32,height:32});
+  hero.spriteSrc='./assets/original-rpg-sprite-atlas.svg';
+  hero.spriteFrame={x:64,y:32,width:32,height:32};
+  hero.addComponent(new E.Animation2D([{x:0,y:64,width:64,height:64},{x:64,y:64,width:64,height:64}],12,false));
+  scene.add(hero);
+  const map=new E.TileMap(4,3,16);map.tilesetSrc='./assets/original-rpg-sprite-atlas.svg';
+  map.tilesetConfig={columns:16,tileWidth:32,tileHeight:32,spacing:0,margin:0};
+  const layer=map.addLayer('Ground');map.set(layer,1,1,5);scene.tilemaps.push(map);
+  const restored=w.DWSceneSerializer.deserialize(w.DWSceneSerializer.serialize(scene));
+  const copy=restored.find('animated-hero');
+  assert.deepEqual(JSON.parse(JSON.stringify(copy.spriteFrame)),{x:64,y:32,width:32,height:32});
+  const animation=copy.getComponent(E.Animation2D);
+  assert.equal(animation.frames.length,2);assert.equal(animation.fps,12);assert.equal(animation.loop,false);assert.equal(animation.playing,true);
+  assert.equal(restored.tilemaps[0].tilesetSrc,'./assets/original-rpg-sprite-atlas.svg');
+  assert.equal(restored.tilemaps[0].tilesetConfig.columns,16);
+  assert.equal(restored.tilemaps[0].get(restored.tilemaps[0].layers[0],1,1),5);
+});
