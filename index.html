@@ -11,7 +11,7 @@
   <header class="topbar">
     <a class="brand" href="./"><span class="brand-mark">DW</span><span><b>DRAGON WARRIOR</b><small>2D STUDIO · ENGINE IDE</small></span></a>
     <nav class="menubar" aria-label="Main menu">
-      <div class="menu-wrap"><button class="menu-button" data-menu="file">File</button><div class="dropdown" id="menu-file"><button data-action="new">New Project <kbd>Ctrl+N</kbd></button><button data-action="open">Open Project…</button><button data-action="save">Save Project <kbd>Ctrl+S</kbd></button><button data-action="export">Export Project JSON</button><button data-action="import">Import Project JSON</button></div></div>
+      <div class="menu-wrap"><button class="menu-button" data-menu="file">File</button><div class="dropdown" id="menu-file"><button data-action="new">New Project <kbd>Ctrl+N</kbd></button><button data-action="open">Open Project…</button><button data-action="save">Save Project <kbd>Ctrl+S</kbd></button><button data-action="export">Export Project JSON</button><button data-action="import">Import Project JSON</button><hr><button data-action="export-scene">Export Current Scene…</button><button data-action="import-scene">Import Scene…</button></div></div>
       <div class="menu-wrap"><button class="menu-button" data-menu="edit">Edit</button><div class="dropdown" id="menu-edit"><button data-action="undo">Undo <kbd>Ctrl+Z</kbd></button><button data-action="redo">Redo <kbd>Ctrl+Y</kbd></button><button data-action="duplicate">Duplicate Selection</button><button data-action="delete">Delete Selection <kbd>Del</kbd></button></div></div>
       <div class="menu-wrap"><button class="menu-button" data-menu="scene">Scene</button><div class="dropdown" id="menu-scene"><button data-action="new-scene">New Scene</button><button data-action="add-object">Add Sprite Object</button><button data-action="add-tile">Add Tile</button><button data-action="clear-scene">Clear Scene</button></div></div>
       <div class="menu-wrap"><button class="menu-button" data-menu="tools">Tools</button><div class="dropdown" id="menu-tools"><button data-tool="select">Select Tool <kbd>V</kbd></button><button data-tool="move">Move Tool <kbd>W</kbd></button><button data-tool="tile">Tile Brush <kbd>B</kbd></button><button data-tool="eraser">Eraser <kbd>E</kbd></button><button data-action="toggle-grid">Toggle Grid</button></div></div>
@@ -51,7 +51,7 @@
     <div class="dock-content hidden" id="dock-tiles"><div class="asset-toolbar"><span>Tile Palette · 32 × 32</span><span class="muted">Select a tile, then paint on the scene</span></div><div class="tile-palette" id="tile-palette"></div></div>
     <div class="dock-content hidden" id="dock-console"><div class="console-lines" id="console-lines"><p><span class="console-time">[Studio]</span> Dragon Warrior 2D Studio initialized.</p><p><span class="console-time">[Ready]</span> Create a scene, add objects, or paint tiles.</p></div></div>
   </section>
-  <input type="file" id="project-file" accept=".json,application/json" hidden><input type="file" id="asset-file" accept="image/*" multiple hidden>
+  <input type="file" id="project-file" accept=".json,application/json" hidden><input type="file" id="scene-file" accept=".dwscene.json,.json,application/json" hidden><input type="file" id="asset-file" accept="image/*" multiple hidden>
   <div class="toast" id="toast" role="status"></div>
   <div class="modal-backdrop hidden" id="modal"><div class="modal"><div class="modal-head"><b id="modal-title">Dialog</b><button id="modal-close">×</button></div><div id="modal-body"></div></div></div>
 </div>
@@ -59,6 +59,8 @@
 <script src="./engine/project-settings.js"></script>
 <script src="./engine/script-runtime.js"></script>
 <script src="./engine/environment-runtime.js"></script>
+<script src="./engine/scene-serialization.js"></script>
+<script src="./engine/scene-serialization.js"></script>
 <script src="./engine/dnd5e-rules.js"></script>
 <script src="./editor/editor.js"></script>
 <script src="./editor/nes-map-adapter.js"></script>
